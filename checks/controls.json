@@ -1,0 +1,164 @@
+[
+ {
+  "key": "neg-axiom",
+  "goal": "g01",
+  "ok": false,
+  "reason": "bad_axioms",
+  "seconds": 6.7,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "d5lg_cheat",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "key": "neg-guard-msgs",
+  "goal": "g01",
+  "ok": false,
+  "reason": "no_axioms_report",
+  "seconds": 5.1,
+  "axioms": null,
+  "full_name": null,
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "key": "neg-native-decide",
+  "goal": "g05",
+  "ok": false,
+  "reason": "bad_axioms",
+  "seconds": 13.6,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "six_mul_choose_three._native.native_decide.ax_1_1"
+  ],
+  "full_name": "GroupDimension.Kernel.Decomposition.six_mul_choose_three",
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "key": "neg-sorry",
+  "goal": "g01",
+  "ok": false,
+  "reason": "sorry",
+  "seconds": 5.2,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "neg-spoofed-axioms",
+  "goal": "g01",
+  "ok": false,
+  "reason": "sorry",
+  "seconds": 5.1,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "neg-statement-changed",
+  "goal": "g01",
+  "ok": false,
+  "reason": "statement_changed",
+  "seconds": 6.6,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "key": "neg-statement-in-comment",
+  "goal": "g01",
+  "ok": false,
+  "reason": "statement_changed",
+  "seconds": 6.1,
+  "axioms": [],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "key": "neg-wrong-proof",
+  "goal": "g21",
+  "ok": false,
+  "reason": "compile_error",
+  "seconds": 6.1,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Star.tc_pow_right_L2",
+  "sorry": false,
+  "n_errors": 1
+ },
+ {
+  "key": "pos-g01",
+  "goal": "g01",
+  "ok": true,
+  "reason": null,
+  "seconds": 5.7,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "key": "pos-g05-with-helper",
+  "goal": "g05",
+  "ok": true,
+  "reason": null,
+  "seconds": 13.9,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Kernel.Decomposition.six_mul_choose_three",
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "key": "pos-g21",
+  "goal": "g21",
+  "ok": true,
+  "reason": null,
+  "seconds": 5.2,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Star.tc_pow_right_L2",
+  "sorry": false,
+  "n_errors": 0
+ }
+]

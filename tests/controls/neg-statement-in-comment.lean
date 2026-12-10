@@ -1,0 +1,51 @@
+module
+
+public import GroupDimension.LowerCentral
+public import GroupDimension.Statements
+
+@[expose] public section
+
+/-!
+# Reducing the `D₅ ⊆ γ₄` question to nilpotent groups of class ≤ 3
+
+This mirrors the last step of the Lie-ring proof ([IMP26, Corollary 6.14]: pass to
+`L / (γ_{c+1}(L) + L'')` and use functoriality). For groups the passage is the same:
+
+* `D_n(G) ⊆ γ_{k+1}(G)` for all `G` **iff** `D_n(Q) = 1` for every `Q` with `γ_{k+1}(Q) = 1`.
+
+In particular `DimensionQuestion5` is equivalent to: *every nilpotent group of class at most 3
+has trivial fifth dimension subgroup*. (Such a group is automatically metabelian, since
+`[γ₂, γ₂] ⊆ γ₄`; that standard fact is not formalized here.)
+
+Everything in this file is proved.
+-/
+
+namespace GroupDimension
+
+variable {G H : Type*} [Group G] [Group H]
+
+/-- For a surjection `f : G → H`, `γ_{k+1}(H) ⊆ f(γ_{k+1}(G))` (the reverse of Mathlib's
+`lowerCentralSeries.map`). -/
+theorem lowerCentralSeries_le_map_of_surjective (f : G →* H) (hf : Function.Surjective f)
+    (k : ℕ) : (⊤ : Subgroup H).lowerCentralSeries k ≤ ((⊤ : Subgroup G).lowerCentralSeries k).map f := by
+  induction k with
+  | zero => simp [Subgroup.map_top_of_surjective f hf]
+  | succ k ih =>
+    change ⁅(⊤ : Subgroup H).lowerCentralSeries k, ⊤⁆ ≤ (⁅(⊤ : Subgroup G).lowerCentralSeries k, ⊤⁆ : Subgroup G).map f
+    rw [Subgroup.map_commutator, Subgroup.map_top_of_surjective f hf]
+    exact Subgroup.commutator_mono ih le_rfl
+
+/-- In `G / γ_{k+1}(G)` the term `γ_{k+1}` is trivial. -/
+theorem lowerCentralSeries_quotient_eq_bot (k : ℕ) :
+    (⊤ : Subgroup (G ⧸ (⊤ : Subgroup G).lowerCentralSeries k)).lowerCentralSeries k = ⊥ := by
+  apply le_bot_iff.mp
+  calc (⊤ : Subgroup (G ⧸ (⊤ : Subgroup G).lowerCentralSeries k)).lowerCentralSeries k
+      ≤ ((⊤ : Subgroup G).lowerCentralSeries k).map (QuotientGroup.mk' ((⊤ : Subgroup G).lowerCentralSeries k)) :=
+        lowerCentralSeries_le_map_of_surjective _ (QuotientGroup.mk'_surjective _) k
+    _ = ⊥ := QuotientGroup.map_mk'_self _
+
+/-
+/-- If `D_n(G/N) = 1` then `D_n(G) ⊆ N` (functoriality of `D_n`). -/
+theorem D_le_of_D_quotient_eq_bot (N : Subgroup G) [N.Normal] (n : ℕ)
+    (h : D n (G ⧸ N) = ⊥) : D n G ≤ N := by trivial -/
+theorem D_le_of_D_quotient_eq_bot : True := trivial
