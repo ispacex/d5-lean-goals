@@ -20,9 +20,9 @@
    "source": "GroupDimension/DTwo.lean",
    "line": 107,
    "url": "https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/DTwo.lean#L107",
-   "header": "/-- **`D₂(G) = γ₂(G)`**: `G ∩ (1 + Δ(G)²) = [G, G]`. In Mathlib's indexing\n`γ₂(G) = (⊤ : Subgroup G).lowerCentralSeries 1 = commutator G`. -/\ntheorem D_two : D 2 G = (⊤ : Subgroup G).lowerCentralSeries 1",
-   "prefix_lines": 104,
-   "prefix_chars": 3637,
+   "header": "variable (G) in\n/-- **`D₂(G) = γ₂(G)`**: `G ∩ (1 + Δ(G)²) = [G, G]`. In Mathlib's indexing\n`γ₂(G) = (⊤ : Subgroup G).lowerCentralSeries 1 = commutator G`. -/\ntheorem D_two : D 2 G = (⊤ : Subgroup G).lowerCentralSeries 1",
+   "prefix_lines": 103,
+   "prefix_chars": 3621,
    "reference_proof_lines": 5
   },
   {
@@ -184,14 +184,14 @@
   {
    "id": "g16",
    "tier": "medium",
-   "name": "mul_pow_of_central",
+   "name": "pow_central",
    "source": "GroupDimension/DThree.lean",
-   "line": 308,
-   "url": "https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/DThree.lean#L308",
-   "header": "/-- `(xy)^n = x^n y^n d^{n(n-1)/2}` when `y x = d x y` with `d` central. -/\ntheorem mul_pow_of_central {d x y : K} (hd : ∀ g, Commute d g) (hyx : y * x = d * x * y) :\n    ∀ n : ℕ, (x * y) ^ n = x ^ n * y ^ n * d ^ (n.choose 2)\n  | 0 => by simp\n  | n + 1 => by\n    have hc : (n + 1).choose 2 = n.choose 2 + n",
-   "prefix_lines": 306,
-   "prefix_chars": 13557,
-   "reference_proof_lines": 14
+   "line": 329,
+   "url": "https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/DThree.lean#L329",
+   "header": "/-- `x^m` is central and `x ↦ x^m` is multiplicative when `γ₂` has exponent dividing `e`, `e ∣ m`\nand `e ∣ m(m-1)/2`. -/\ntheorem pow_central {e m : ℕ} (he : ∀ d ∈ (⊤ : Subgroup K).lowerCentralSeries 1, d ^ e = 1)\n    (hm : e ∣ m) (x : K) : x ^ m ∈ center K",
+   "prefix_lines": 326,
+   "prefix_chars": 14815,
+   "reference_proof_lines": 9
   },
   {
    "id": "g17",
@@ -224,9 +224,9 @@
    "source": "GroupDimension/ExpThree.lean",
    "line": 253,
    "url": "https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/ExpThree.lean#L253",
-   "header": "/-- `[Y, x³] = [Y, x]³` for `Y ∈ γ₂` (Tahara's commutator). -/\ntheorem tc_pow_three_right {Y : G} (hY : Y ∈ (⊤ : Subgroup G).lowerCentralSeries 1) (x : G) :\n    tc Y (x ^ 3) = tc Y x ^ 3",
-   "prefix_lines": 251,
-   "prefix_chars": 11032,
+   "header": "include h5 h2 in\n/-- `[Y, x³] = [Y, x]³` for `Y ∈ γ₂` (Tahara's commutator). -/\ntheorem tc_pow_three_right {Y : G} (hY : Y ∈ (⊤ : Subgroup G).lowerCentralSeries 1) (x : G) :\n    tc Y (x ^ 3) = tc Y x ^ 3",
+   "prefix_lines": 250,
+   "prefix_chars": 11015,
    "reference_proof_lines": 21
   },
   {
@@ -284,9 +284,9 @@
    "source": "GroupDimension/G4Cube.lean",
    "line": 139,
    "url": "https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/G4Cube.lean#L139",
-   "header": "theorem three_dvd_choose3 (m : ℕ) : 3 ∣ (3 ^ (m + 1 + 1)).choose 3",
-   "prefix_lines": 138,
-   "prefix_chars": 6530,
+   "header": "omit h5 h4 in\ntheorem three_dvd_choose3 (m : ℕ) : 3 ∣ (3 ^ (m + 1 + 1)).choose 3",
+   "prefix_lines": 137,
+   "prefix_chars": 6516,
    "reference_proof_lines": 14
   },
   {

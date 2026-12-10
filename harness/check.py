@@ -44,7 +44,7 @@ def check_text(gd, text, name, timeout):
     os.unlink(path)
     out = out.replace(path, '<file>')
     errors = [ln for ln in out.split('\n') if re.match(r'^<file>:\d+:\d+: error', ln)]
-    sorry = bool(re.search(r"declaration uses '?sorry'?", out))
+    sorry = bool(re.search(r"declaration uses [`']?sorry[`']?", out))
     axioms = None
     for m in AX_RE.finditer(out):
         full = m.group(1)

@@ -14,7 +14,7 @@ g12	GroupDimension/DTwo.lean	D_two_le_commutator	medium
 g13	GroupDimension/LowerCentral.lean	mapDomain_mem_augIdeal_pow	medium
 g14	GroupDimension/Candidate.lean	conj_pow_eq_of_commute	medium
 g15	GroupDimension/ClassFourOrder.lean	mem_closure_pair_of_commute	medium
-g16	GroupDimension/DThree.lean	mul_pow_of_central	medium
+g16	GroupDimension/DThree.lean	pow_central	medium
 g17	GroupDimension/Jennings/Lazard.lean	lazard_normal	medium
 g18	GroupDimension/Nonterminal.lean	mul_pow_formula	medium
 g19	GroupDimension/ExpThree.lean	tc_pow_three_right	medium

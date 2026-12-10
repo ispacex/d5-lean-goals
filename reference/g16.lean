@@ -323,3 +323,16 @@ theorem mul_pow_of_central {d x y : K} (hd : ∀ g, Commute d g) (hyx : y * x = 
         rw [hcomm (x ^ n) x n, hcomm (x ^ n * x) (y ^ n) n, hcomm (x ^ n * x * y ^ n) y n,
           mul_assoc _ (d ^ n), ← pow_add, hc, add_comm (n.choose 2) n, pow_succ x n, pow_succ y n,
           mul_assoc (x ^ n * x) (y ^ n) y]
+
+/-- `x^m` is central and `x ↦ x^m` is multiplicative when `γ₂` has exponent dividing `e`, `e ∣ m`
+and `e ∣ m(m-1)/2`. -/
+theorem pow_central {e m : ℕ} (he : ∀ d ∈ (⊤ : Subgroup K).lowerCentralSeries 1, d ^ e = 1)
+    (hm : e ∣ m) (x : K) : x ^ m ∈ center K := by
+  rw [mem_center_iff]
+  intro g
+  have hd : ∀ h, Commute ⁅x, g⁆ h := fun h => (mem_center_iff.mp (comm_mem_center h3 x g) h).symm
+  have hxg : x * g = ⁅x, g⁆ * g * x := by simp only [commutatorElement_def]; group
+  have := pow_mul_of_central hd hxg m
+  obtain ⟨k, rfl⟩ := hm
+  rw [pow_mul ⁅x, g⁆, he _ (commutator_mem_lcs_one x g), one_pow, one_mul] at this
+  exact this.symm

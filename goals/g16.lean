@@ -310,4 +310,22 @@ theorem mul_pow_of_central {d x y : K} (hd : ∀ g, Commute d g) (hyx : y * x = 
   | 0 => by simp
   | n + 1 => by
     have hc : (n + 1).choose 2 = n.choose 2 + n := by
+      rw [Nat.choose_succ_succ', Nat.choose_one_right, add_comm]
+    calc (x * y) ^ (n + 1) = (x * y) ^ n * (x * y) := pow_succ _ _
+      _ = x ^ n * y ^ n * d ^ n.choose 2 * (x * y) := by rw [mul_pow_of_central hd hyx n]
+      _ = x ^ n * (y ^ n * x) * y * d ^ n.choose 2 := by
+        rw [mul_assoc (x ^ n * y ^ n), ((hd _).pow_left _).eq]; simp only [mul_assoc]
+      _ = x ^ n * d ^ n * x * y ^ n * y * d ^ n.choose 2 := by
+        rw [pow_mul_of_central hd hyx n]; simp only [mul_assoc]
+      _ = x ^ (n + 1) * y ^ (n + 1) * d ^ (n + 1).choose 2 := by
+        have hcomm : ∀ (a b : K) (k : ℕ), a * d ^ k * b = a * b * d ^ k := fun a b k => by
+          rw [mul_assoc, ((hd b).pow_left k).eq, ← mul_assoc]
+        rw [hcomm (x ^ n) x n, hcomm (x ^ n * x) (y ^ n) n, hcomm (x ^ n * x * y ^ n) y n,
+          mul_assoc _ (d ^ n), ← pow_add, hc, add_comm (n.choose 2) n, pow_succ x n, pow_succ y n,
+          mul_assoc (x ^ n * x) (y ^ n) y]
+
+/-- `x^m` is central and `x ↦ x^m` is multiplicative when `γ₂` has exponent dividing `e`, `e ∣ m`
+and `e ∣ m(m-1)/2`. -/
+theorem pow_central {e m : ℕ} (he : ∀ d ∈ (⊤ : Subgroup K).lowerCentralSeries 1, d ^ e = 1)
+    (hm : e ∣ m) (x : K) : x ^ m ∈ center K := by
   sorry

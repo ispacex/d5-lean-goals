@@ -94,6 +94,9 @@ def declarations(text):
             if prev.startswith('@['):
                 s -= 1
                 continue
+            if re.match(r'^(omit|include|variable|open)\b.*\bin\s*$', prev):
+                s -= 1  # a `... in` modifier belongs to the declaration
+                continue
             if prev.rstrip().endswith('-/') and not prev.startswith(' '):
                 # find docstring start
                 t = s - 1

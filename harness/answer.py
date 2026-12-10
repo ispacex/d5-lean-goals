@@ -80,28 +80,37 @@ def static_problems(code):
 
 
 def splice(goal, code):
-    """(candidate_text, helpers_first_line, error). The model's declaration of the goal name is found;
-    its header is replaced by the goal's own header."""
+    """(candidate_text, helpers_first_line, error, model_part).
+
+    The model's declaration of the goal name is found and its header replaced by the goal's own header. Of the
+    text before it only `theorem`/`lemma` declarations whose names are not already in the file prefix are
+    kept (models often repeat the file; repeated declarations, `namespace`, `variable`, `open` lines etc. are
+    dropped, never compiled). `model_part` is all the model text that is compiled: check it with
+    static_problems."""
     name = goal['name']
-    ds = [d for d in declarations(code) if d['name'] == name]
-    if not ds:
+    ds = declarations(code)
+    tgt = [d for d in ds if d['name'] == name]
+    if not tgt:
         # tolerate a block that is indented as a whole
         lines = code.split('\n')
         ind = min((len(l) - len(l.lstrip()) for l in lines if l.strip()), default=0)
         if ind:
             code = '\n'.join(l[ind:] for l in lines)
-            ds = [d for d in declarations(code) if d['name'] == name]
-    if not ds:
-        return None, None, f'no top-level `theorem {name}` found in the answer'
-    d = ds[-1]
+            ds = declarations(code)
+            tgt = [d for d in ds if d['name'] == name]
+    if not tgt:
+        return None, None, f'no top-level `theorem {name}` found in the answer', None
+    d = tgt[-1]
     if d['assign'] < 0:
-        return None, None, f'no `:=` after `theorem {name}`'
-    helpers = code[:d['start']].rstrip()
-    proof = code[d['assign']:].rstrip()
+        return None, None, f'no `:=` after `theorem {name}`', None
     prefix = goal_prefix(goal)
+    known = {x['name'] for x in declarations(prefix)}
+    helpers = [code[h['start']:h['end']] for h in ds
+               if h['end'] <= d['start'] and h['name'] not in known and h['name'] != name]
+    proof = code[d['assign']:].rstrip()
     text = prefix
     helper_line = prefix.count('\n') + 1
-    if helpers.strip():
-        text += helpers + '\n\n'
+    for h in helpers:
+        text += h.rstrip() + '\n\n'
     text += goal['header'] + ' ' + proof + '\n'
-    return text, helper_line, None
+    return text, helper_line, None, '\n\n'.join(helpers + [proof])
