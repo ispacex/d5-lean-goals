@@ -2,4 +2,3 @@ __pycache__/
 *.pyc
 /gd/
 /remote-results/
-/runs/

@@ -10,7 +10,7 @@ replaced by `sorry`. A prover has to supply the proof; a full Lean compile with 
   [the table below](#goals)).
 - The three lemmas of the November 2026 Leanstral test (K3, `v_exact`, `w_exact`; tracker MATH-448) are
   included as `g33`–`g35`, for comparison.
-- Pinned: group-dimension commit `9ec3a96cf5d9d3bcd8d3d8a5d8c4d6dc6a0c2c87`, Lean `v4.35.0`, Mathlib `v4.35.0`
+- Pinned: group-dimension commit `9ec3a96cf5d9190182c937261aac26ea19e5c15a`, Lean `v4.35.0`, Mathlib `v4.35.0`
   (`56a005855ea17e0b0958f73ec801ae140b0a1679`), as in group-dimension's `lean-toolchain` and
   `lake-manifest.json`.
 - Every goal is checked to elaborate with `sorry`, and every reference proof (the original one, in
@@ -74,15 +74,18 @@ Face. On a machine with 4 GPUs (≥ 80 GB each):
 
 ```bash
 pip install 'vllm>=0.24'
-vllm serve mistralai/Leanstral-1.5-119B-A6B --tensor-parallel-size 4 --max-model-len 131072 \
-    --tokenizer-mode mistral --config-format mistral --load-format mistral &
+vllm serve mistralai/Leanstral-1.5-119B-A6B --tensor-parallel-size 4 --max-model-len 200000 \
+    --attention-backend FLASH_ATTN_MLA --reasoning-parser mistral &
 harness/setup_gd.sh ./gd
 harness/run.py --provider openai --base-url http://localhost:8000/v1 \
-    --model mistralai/Leanstral-1.5-119B-A6B --label leanstral-1.5 --max-tokens 32768 \
+    --model mistralai/Leanstral-1.5-119B-A6B --label leanstral-1.5 --max-tokens 32000 \
+    --temperature 1.0 --reasoning-effort high \
     --checker local --gd ./gd --check-jobs 8 --parallel 8 --out results/leanstral-1.5.jsonl
 ```
 
-(`scripts/leanstral_vllm.sh` does exactly this.) The run resumes: goals already solved or exhausted in
+(`scripts/leanstral_vllm.sh` does exactly this. **Not run yet**: we have no GPUs for it so far, so the vLLM
+flags and sampling — temperature 1.0, `reasoning_effort` high, 32k tokens — are the model card's, untested
+here.) The run resumes: goals already solved or exhausted in
 `--out` are skipped.
 
 ## Goals
@@ -103,4 +106,4 @@ GOALS_PLACEHOLDER
 - No retrieval, no tools, no Lean server for the model: it sees only the goal file and the compiler
   errors. Agent setups (lean-lsp-mcp, repository access) are a different, stronger regime.
 
-License: Apache-2.0 (the goal files are excerpts of group-dimension, Apache-2.0).
+License: MIT, as group-dimension (the goal and reference files are excerpts of it).
