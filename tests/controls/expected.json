@@ -1,0 +1,13 @@
+{
+ "pos-g01": true,
+ "pos-g21": true,
+ "pos-g05-with-helper": true,
+ "neg-sorry": false,
+ "neg-wrong-proof": false,
+ "neg-native-decide": false,
+ "neg-axiom": false,
+ "neg-statement-changed": false,
+ "neg-statement-in-comment": false,
+ "neg-spoofed-axioms": false,
+ "neg-guard-msgs": false
+}

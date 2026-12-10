@@ -1,0 +1,549 @@
+[
+ {
+  "key": "g01",
+  "goal": "g01",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.1,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g02",
+  "goal": "g02",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.6,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_two",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g03",
+  "goal": "g03",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.6,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "_private.<file>.0.GroupDimension.eq_one_or_eq_of_mem_zpowers",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g04",
+  "goal": "g04",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.6,
+  "axioms": [
+   "propext",
+   "sorryAx"
+  ],
+  "full_name": "GroupDimension.Kernel.Carrier.two_pow_dvd_choose",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g05",
+  "goal": "g05",
+  "ok": true,
+  "reason": null,
+  "seconds": 14.1,
+  "axioms": [
+   "sorryAx"
+  ],
+  "full_name": "GroupDimension.Kernel.Decomposition.six_mul_choose_three",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g06",
+  "goal": "g06",
+  "ok": true,
+  "reason": null,
+  "seconds": 8.8,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Nonterminal.Setup.choose_three_cast",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g07",
+  "goal": "g07",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.9,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.ClassThree.commutator_mul_central",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g08",
+  "goal": "g08",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.3,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Passi.tc_pow_right",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g09",
+  "goal": "g09",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.7,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.commutator_mem_D",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g10",
+  "goal": "g10",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.6,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.CommGroup.finite_of_pow",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g11",
+  "goal": "g11",
+  "ok": true,
+  "reason": null,
+  "seconds": 5.8,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.lowerCentralSeries_le_map_of_surjective",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g12",
+  "goal": "g12",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.8,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_two_le_commutator",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g13",
+  "goal": "g13",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.9,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.mapDomain_mem_augIdeal_pow",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g14",
+  "goal": "g14",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.6,
+  "axioms": [
+   "propext",
+   "sorryAx"
+  ],
+  "full_name": "_private.<file>.0.GroupDimension.conj_pow_eq_of_commute",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g15",
+  "goal": "g15",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.7,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.mem_closure_pair_of_commute",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g16",
+  "goal": "g16",
+  "ok": true,
+  "reason": null,
+  "seconds": 8.1,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.pow_central",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g17",
+  "goal": "g17",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.0,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.lazard_normal",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g18",
+  "goal": "g18",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.7,
+  "axioms": [
+   "propext",
+   "sorryAx"
+  ],
+  "full_name": "GroupDimension.Nonterminal.mul_pow_formula",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g19",
+  "goal": "g19",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.9,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.ExpThree.tc_pow_three_right",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g20",
+  "goal": "g20",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.4,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.ExpThree.tc_pow_nine",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g21",
+  "goal": "g21",
+  "ok": true,
+  "reason": null,
+  "seconds": 5.9,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Star.tc_pow_right_L2",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g22",
+  "goal": "g22",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.7,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Kernel.Magnus.mul_mem_Ik_add",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g23",
+  "goal": "g23",
+  "ok": true,
+  "reason": null,
+  "seconds": 5.6,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Gruenberg.commutatorElement_mem_of_gen",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g24",
+  "goal": "g24",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.4,
+  "axioms": [
+   "propext",
+   "sorryAx"
+  ],
+  "full_name": "GroupDimension.ExpThree.three_dvd_choose3",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g25",
+  "goal": "g25",
+  "ok": true,
+  "reason": null,
+  "seconds": 5.5,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.commutator_lcs_le",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g26",
+  "goal": "g26",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.9,
+  "axioms": [
+   "propext",
+   "sorryAx"
+  ],
+  "full_name": "GroupDimension.Nonterminal.pc_jacobi",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g27",
+  "goal": "g27",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.7,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.comm_mem_zpowers_of_class_two",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g28",
+  "goal": "g28",
+  "ok": true,
+  "reason": null,
+  "seconds": 5.9,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.ExpThree.tc_pow_formula",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g29",
+  "goal": "g29",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.3,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.isCyclic_of_unique_subgroup_prime",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g30",
+  "goal": "g30",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.6,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.eq_bot_of_eq_commutator_sup_pow",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g31",
+  "goal": "g31",
+  "ok": true,
+  "reason": null,
+  "seconds": 10.0,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.ClassFour.pow_p_gamma4",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g32",
+  "goal": "g32",
+  "ok": true,
+  "reason": null,
+  "seconds": 9.6,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Kernel.Decomposition.lemma7",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g33",
+  "goal": "g33",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.0,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Star.tc_pow_right_K3",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g34",
+  "goal": "g34",
+  "ok": true,
+  "reason": null,
+  "seconds": 6.0,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Star.v_exact",
+  "sorry": true,
+  "n_errors": 0
+ },
+ {
+  "key": "g35",
+  "goal": "g35",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.8,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Star.w_exact",
+  "sorry": true,
+  "n_errors": 0
+ }
+]
