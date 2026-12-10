@@ -8,7 +8,7 @@ replaced by `sorry`. A prover has to supply the proof; a full Lean compile with 
 
 - **35 goals**: 10 easy, 14 medium, 9 hard, 2 research-size (see [`goals.json`](goals.json) and
   [the table below](#goals)).
-- The three lemmas of the November 2026 Leanstral test (K3, `v_exact`, `w_exact`; tracker MATH-448) are
+- The three lemmas of the November 2026 Leanstral test (K3, `v_exact`, `w_exact`) are
   included as `g33`–`g35`, for comparison.
 - Pinned: group-dimension commit `9ec3a96cf5d9190182c937261aac26ea19e5c15a`, Lean `v4.35.0`, Mathlib `v4.35.0`
   (`56a005855ea17e0b0958f73ec801ae140b0a1679`), as in group-dimension's `lean-toolchain` and
@@ -26,21 +26,38 @@ RESULTS_PLACEHOLDER
    answers with one Lean block: `theorem <name>` with a proof, optionally preceded by auxiliary lemmas.
 2. The candidate is built from **our** text: file prefix + the model's *new* auxiliary `theorem`/`lemma`
    declarations + the goal's statement exactly as in the source + the model's proof (the text after its
-   `:=`). Whatever header the model writes is dropped, so the statement cannot be changed. Anything else the
-   model repeats (the rest of the file, `namespace`, `variable`, `open` lines) is dropped, never compiled.
-3. Static rejection of the compiled part: `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`,
-   `extern`, `unsafe`, `instance`, `attribute`, `variable`/`include`/`omit`, notation/macro/syntax/elab,
-   `namespace`/`section`/`end`, top-level `open`, `#eval`/`run_cmd`, `set_option` other than
-   `maxHeartbeats`/`maxRecDepth`.
-4. Compile: `lake env lean` in the pinned group-dimension checkout, with `#print axioms <name>` appended.
-   Accepted iff Lean exits 0, no error, no `sorry` warning, and the axioms are within
-   `propext`, `Classical.choice`, `Quot.sound`.
+   `:=`, up to the next top-level line). The header the model writes is dropped. Everything else the model
+   writes (repeats of the file, `def`s, `namespace`, `variable`, `open` lines, trailing commands) is
+   dropped, never compiled; note that auxiliary `def`s are therefore not supported.
+3. Static rejection: each compiled piece (every auxiliary lemma, the proof) must close all its comments and
+   strings and must not contain, anywhere outside comments/strings: `sorry`/`sorryAx`, `admit`, `axiom`,
+   native evaluation (`native_decide`, `decide +native`, `native := …`, `ofReduceBool`, `implemented_by`,
+   `extern`, `unsafe`, `opaque`), `instance`, `attribute`, attributes other than `@[simp]`,
+   `variable`/`include`/`omit`, `local`/`scoped`, notation/macro/syntax/elab/`export`,
+   `namespace`/`section`/`end`/`universe`/`mutual`, any `#`-command, `run_cmd`/`run_tac`, raw strings,
+   `set_option` other than `maxHeartbeats`/`maxRecDepth`; auxiliary lemmas may not use `open`.
+   The fixed statement must still be read back as the one declaration of the name where we placed it.
+4. Compile: `lake env lean --json` in the pinned group-dimension checkout, with
+   `#print axioms <name>` and `set_option pp.all true in #check @<name>` appended. Accepted iff Lean exits 0,
+   there is no error and no `sorry` warning, the axioms report **on our appended line** lists nothing beyond
+   `propext`, `Classical.choice`, `Quot.sound`, no other message looks like an axioms report, and the
+   target's full name and `pp.all` type equal those of the goal file
+   ([`checks/goal_types.json`](checks/goal_types.json)).
 5. On failure the compiler output (errors, truncated to 6 KB) goes back to the model; up to **8 answers per
-   goal** (as in MATH-448). The conversation keeps the task, the last answer and its errors.
+   goal**, as in the November 2026 test. The conversation keeps the task, the last answer and its errors.
+   An API failure does not use up an answer (up to 3 per goal).
 
-A record per attempt is appended to `results/<model>.jsonl`: goal, tier, model, attempt, success, reason
-(`compile_error`, `forbidden`, `no_code`, `no_target`, `timeout`, `api_error`, ...), tokens, model and
-check seconds, axioms. Full conversations are in `results/<model>.transcripts/`.
+Controls ([`tests/`](tests), wiki-703 style): `tests/test_static.py` feeds 19 crafted cheating answers to
+the static rules (all rejected) and checks that all 35 reference proofs pass them;
+`tests/make_controls.py` writes 11 candidate files that bypass the static rules (sorry, a wrong proof,
+`native_decide`, a new axiom, a changed statement, a statement hidden in a comment, a spoofed axioms
+message, `#guard_msgs`) plus 3 genuine proofs. The checker rejects all 8 negatives and accepts the 3
+positives ([`checks/controls.json`](checks/controls.json)).
+
+Each run appends one record per attempt to its `--out` file (here `results/<model>.jsonl`): goal, tier,
+model, attempt, success, reason (`compile_error`, `forbidden`, `no_code`, `no_target`, `timeout`,
+`statement_changed`, ...), tokens, model and check seconds, axioms. Conversations are in
+`results/<model>.transcripts/`.
 
 ## Reproduce
 
@@ -50,26 +67,32 @@ Requirements: Linux or macOS, `git`, `curl`, [`elan`](https://github.com/leanpro
 ```bash
 git clone https://github.com/ispacex/d5-lean-goals && cd d5-lean-goals
 harness/setup_gd.sh ./gd            # clone group-dimension @ pinned commit, Mathlib cache, build the imports
-harness/check.py --gd ./gd --mode goal -j 4         # 35/35: every goal elaborates with sorry
-harness/check.py --gd ./gd --mode reference -j 4    # 35/35: every original proof is accepted
+python3 harness/check.py --gd ./gd --mode goal -j 4 --out /tmp/goal.json   # 35/35 elaborate with sorry
+python3 harness/check.py --gd ./gd --mode reference -j 4   # 35/35 original proofs accepted
+python3 tests/test_static.py
+python3 tests/make_controls.py && python3 harness/check.py --gd ./gd --mode candidates \
+    --dir tests/controls --out /tmp/c.json && python3 tests/make_controls.py --verify /tmp/c.json
 ```
 
 Run a model (any OpenAI-compatible endpoint):
 
 ```bash
-harness/run.py --provider openai --base-url https://api.mistral.ai/v1 --model magistral-medium-latest \
-    --api-key-file ~/.config/mistral/api-key --checker local --gd ./gd \
+python3 harness/run.py --provider openai --base-url https://api.mistral.ai/v1 \
+    --model magistral-medium-latest --reasoning-effort high --api-key-file ~/.config/mistral/api-key --checker local --gd ./gd \
     --out results/magistral-medium-latest.jsonl
 python3 tools/summarize.py --goals
 ```
 
 `--checker tm` sends each round of answers to a [tm](https://task.math.tmless.org) job on our runner
 (kimmy); it is how the runs below were checked and needs our infrastructure. `--provider omos` drives a
-chat in [Open Math OS](https://os.openmathmodel.org) (Platform API; the platform's agent answers).
+chat in [Open Math OS](https://os.openmathmodel.org) (Platform API). There the platform's chat agent
+answers; it is told not to use tools, but it runs in a VM with tools and this is not enforced: each record
+counts the agent's non-model records in `tool_records`.
 
 ### Leanstral on your own GPUs (vLLM)
 
-Leanstral is no longer served by the Mistral API (retired 30.09.2026); the open weights are on Hugging
+Leanstral is no longer served by the Mistral API (the docs list it as retired; it answered on our key in
+November 2026, not in December); the open weights are on Hugging
 Face. On a machine with 4 GPUs (≥ 80 GB each):
 
 ```bash
@@ -77,7 +100,7 @@ pip install 'vllm>=0.24'
 vllm serve mistralai/Leanstral-1.5-119B-A6B --tensor-parallel-size 4 --max-model-len 200000 \
     --attention-backend FLASH_ATTN_MLA --reasoning-parser mistral &
 harness/setup_gd.sh ./gd
-harness/run.py --provider openai --base-url http://localhost:8000/v1 \
+python3 harness/run.py --provider openai --base-url http://localhost:8000/v1 \
     --model mistralai/Leanstral-1.5-119B-A6B --label leanstral-1.5 --max-tokens 32000 \
     --temperature 1.0 --reasoning-effort high \
     --checker local --gd ./gd --check-jobs 8 --parallel 8 --out results/leanstral-1.5.jsonl
@@ -140,6 +163,6 @@ here.) The run resumes: goals already solved or exhausted in
 - group-dimension is public, so the reference proofs may be in a model's training data. The repository
   was created in October 2026.
 - No retrieval, no tools, no Lean server for the model: it sees only the goal file and the compiler
-  errors. Agent setups (lean-lsp-mcp, repository access) are a different, stronger regime.
+  errors (for Open Math OS chats, see the caveat above). Agent setups (lean-lsp-mcp, repository access) are a different, stronger regime.
 
 License: MIT, as group-dimension (the goal and reference files are excerpts of it).
