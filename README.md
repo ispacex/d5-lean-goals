@@ -90,7 +90,43 @@ here.) The run resumes: goals already solved or exhausted in
 
 ## Goals
 
-GOALS_PLACEHOLDER
+| id | tier | declaration | source | context lines | reference proof lines |
+|---|---|---|---|---|---|
+| g01 | easy | `D_le_of_D_quotient_eq_bot` | [Reduction.lean:48](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Reduction.lean#L48) | 46 | 5 |
+| g02 | easy | `D_two` | [DTwo.lean:107](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/DTwo.lean#L107) | 103 | 5 |
+| g03 | easy | `eq_one_or_eq_of_mem_zpowers` | [Candidate.lean:306](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Candidate.lean#L306) | 305 | 4 |
+| g04 | easy | `two_pow_dvd_choose` | [Kernel/Carrier.lean:145](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Kernel/Carrier.lean#L145) | 143 | 4 |
+| g05 | easy | `six_mul_choose_three` | [Kernel/Decomposition.lean:530](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Kernel/Decomposition.lean#L530) | 529 | 5 |
+| g06 | easy | `choose_three_cast` | [Nonterminal.lean:366](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Nonterminal.lean#L366) | 365 | 6 |
+| g07 | easy | `commutator_mul_central` | [Jennings/ClassThree.lean:140](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Jennings/ClassThree.lean#L140) | 138 | 5 |
+| g08 | easy | `tc_pow_right` | [Passi.lean:102](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Passi.lean#L102) | 101 | 4 |
+| g09 | easy | `commutator_mem_D` | [LowerCentral.lean:61](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/LowerCentral.lean#L61) | 59 | 6 |
+| g10 | easy | `CommGroup.finite_of_pow` | [DThree.lean:132](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/DThree.lean#L132) | 131 | 5 |
+| g11 | medium | `lowerCentralSeries_le_map_of_surjective` | [Reduction.lean:29](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Reduction.lean#L29) | 26 | 7 |
+| g12 | medium | `D_two_le_commutator` | [DTwo.lean:92](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/DTwo.lean#L92) | 90 | 11 |
+| g13 | medium | `mapDomain_mem_augIdeal_pow` | [LowerCentral.lean:107](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/LowerCentral.lean#L107) | 106 | 14 |
+| g14 | medium | `conj_pow_eq_of_commute` | [Candidate.lean:275](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Candidate.lean#L275) | 274 | 13 |
+| g15 | medium | `mem_closure_pair_of_commute` | [ClassFourOrder.lean:184](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/ClassFourOrder.lean#L184) | 183 | 17 |
+| g16 | medium | `pow_central` | [DThree.lean:329](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/DThree.lean#L329) | 326 | 9 |
+| g17 | medium | `lazard_normal` | [Jennings/Lazard.lean:94](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Jennings/Lazard.lean#L94) | 93 | 14 |
+| g18 | medium | `mul_pow_formula` | [Nonterminal.lean:146](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Nonterminal.lean#L146) | 143 | 24 |
+| g19 | medium | `tc_pow_three_right` | [ExpThree.lean:253](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/ExpThree.lean#L253) | 250 | 21 |
+| g20 | medium | `tc_pow_nine` | [ExpThreePlus.lean:74](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/ExpThreePlus.lean#L74) | 72 | 19 |
+| g21 | medium | `tc_pow_right_L2` | [Star/Row.lean:27](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Star/Row.lean#L27) | 25 | 10 |
+| g22 | medium | `mul_mem_Ik_add` | [Kernel/Magnus.lean:150](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Kernel/Magnus.lean#L150) | 148 | 15 |
+| g23 | medium | `commutatorElement_mem_of_gen` | [Gruenberg.lean:91](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Gruenberg.lean#L91) | 88 | 20 |
+| g24 | medium | `three_dvd_choose3` | [G4Cube.lean:139](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/G4Cube.lean#L139) | 137 | 14 |
+| g25 | hard | `commutator_lcs_le` | [ClassFour.lean:54](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/ClassFour.lean#L54) | 52 | 27 |
+| g26 | hard | `pc_jacobi` | [Nonterminal.lean:199](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Nonterminal.lean#L199) | 196 | 27 |
+| g27 | hard | `comm_mem_zpowers_of_class_two` | [ClassFourOrder.lean:206](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/ClassFourOrder.lean#L206) | 204 | 46 |
+| g28 | hard | `tc_pow_formula` | [G4Cube.lean:54](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/G4Cube.lean#L54) | 52 | 43 |
+| g29 | hard | `isCyclic_of_unique_subgroup_prime` | [MinimalThree.lean:43](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/MinimalThree.lean#L43) | 40 | 79 |
+| g30 | hard | `eq_bot_of_eq_commutator_sup_pow` | [Jennings/Lazard.lean:186](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Jennings/Lazard.lean#L186) | 184 | 59 |
+| g31 | hard | `pow_p_gamma4` | [ClassFour.lean:612](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/ClassFour.lean#L612) | 610 | 35 |
+| g32 | hard | `lemma7` | [Kernel/Decomposition.lean:417](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Kernel/Decomposition.lean#L417) | 413 | 56 |
+| g33 | hard | `tc_pow_right_K3` (K3, Nov 2026 test) | [Star/VWAux.lean:130](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Star/VWAux.lean#L130) | 128 | 33 |
+| g34 | research | `v_exact` (Nov 2026 test) | [Star/VW.lean:23](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Star/VW.lean#L23) | 21 | 168 |
+| g35 | research | `w_exact` (Nov 2026 test) | [Star/VW.lean:269](https://github.com/ispacex/group-dimension/blob/9ec3a96cf5d9190182c937261aac26ea19e5c15a/GroupDimension/Star/VW.lean#L269) | 267 | 218 |
 
 `tools/cut_goals.py <group-dimension checkout>` regenerates `goals/`, `reference/` and `goals.json` from
 [`tools/goals_spec.tsv`](tools/goals_spec.tsv).

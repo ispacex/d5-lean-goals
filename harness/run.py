@@ -153,7 +153,7 @@ class OmosProvider:
         req = urllib.request.Request('https://os.openmathmodel.org/v1/' + op, json.dumps(body).encode(),
                                      {'content-type': 'application/json', 'authorization': 'Bearer ' + key,
                                       'user-agent': UA})
-        for attempt in range(8):
+        for attempt in range(40):
             try:
                 with urllib.request.urlopen(req, timeout=120) as r:
                     return json.load(r)
@@ -163,7 +163,8 @@ class OmosProvider:
                     time.sleep(20)
                     continue
                 if e.code in (429, 500, 502, 503, 504):
-                    time.sleep(15 * (attempt + 1))
+                    # 503 also when the VM runs its maximum of chats at once: wait for one to finish
+                    time.sleep(min(60, 15 * (attempt + 1)))
                     continue
                 raise RuntimeError(f'omos {op}: HTTP {e.code} {e.read()[:300]!r}')
             except (urllib.error.URLError, TimeoutError, ConnectionError):
@@ -186,7 +187,7 @@ class OmosProvider:
         while time.time() - t0 < self.turn_timeout and not done:
             time.sleep(20)
             while True:  # page on from where the last poll stopped
-                q = dict(base, limit=500)
+                q = dict(base, limit=200)
                 if conv.get('after'):
                     q['after'] = conv['after']
                 h = self.call('session_history', q)
@@ -201,7 +202,10 @@ class OmosProvider:
                     break
                 conv['after'] = h['next']
         if not done:
-            self.call('chat_stop', base)
+            try:
+                self.call('chat_stop', base)
+            except RuntimeError:
+                pass
         calls = [r for r in recs if r['kind'] == 'model_call']
         texts = [r['text'] for r in recs if r['kind'] == 'assistant']
         tools = [r for r in recs if r['kind'] not in ('model_call', 'assistant', 'reasoning', 'turn_complete',
@@ -316,7 +320,7 @@ def main():
     if os.path.exists(a.out):
         for ln in open(a.out):
             r = json.loads(ln)
-            if r['model'] == label and r['goal'] in state:
+            if r['model'] == label and r['goal'] in state and r.get('attempt'):
                 s = state[r['goal']]
                 s['attempts'] = max(s['attempts'], r['attempt'])
                 s['solved'] = s['solved'] or r['success']
@@ -346,15 +350,14 @@ def main():
         s['transcript'].append({'role': 'assistant', 'content': reply, 'usage': usage})
         return gid, reply, usage
 
-    for k in range(1, a.attempts + 1):
-        todo = [gid for gid in ids if not state[gid]['solved'] and state[gid]['attempts'] < k
-                and state[gid]['attempts'] < a.attempts]
+    for rnd in range(1, a.attempts + 4):
+        todo = [gid for gid in ids if not state[gid]['solved'] and state[gid]['attempts'] < a.attempts]
         if not todo:
             break
         if a.budget_usd and cost() >= a.budget_usd:
-            print(f'budget reached (${cost():.2f}); stopping before round {k}', flush=True)
+            print(f'budget reached (${cost():.2f}); stopping before round {rnd}', flush=True)
             break
-        print(f'[{now()}] round {k}: {len(todo)} goals', flush=True)
+        print(f'[{now()}] round {rnd}: {len(todo)} goals', flush=True)
         replies = {}
         with cf.ThreadPoolExecutor(a.parallel) as ex:
             for gid, reply, usage in ex.map(ask, todo):
@@ -365,6 +368,7 @@ def main():
         for gid in todo:
             s, g = state[gid], goals[gid]
             reply, usage = replies[gid]
+            k = s['attempts'] + 1
             s['attempts'] = k
             rec = dict(goal=gid, tier=g['tier'], model=label, provider=a.provider, attempt=k, success=False,
                        reason=None, time=now(), run=runid, **{x: usage.get(x) for x in (
@@ -374,8 +378,14 @@ def main():
             if reply is None:
                 rec['reason'] = 'api_error'
                 rec['error'] = usage.get('error')
+                s['api_errors'] = s.get('api_errors', 0) + 1
+                if s['api_errors'] <= 3:
+                    # an API failure is not the model's answer: it does not use up an attempt
+                    s['attempts'] = k - 1
+                    rec['attempt'] = None
                 s['feedback'] = None
-                s['conv'] = None  # start over next round
+                s['conv'] = None  # start over with the task
+                s['transcript'] = []
                 continue
             code = extract_code(reply)
             if code is None:
@@ -401,7 +411,7 @@ def main():
             t0 = time.time()
             for attempt in range(3):
                 try:
-                    res = check_local(a, cands) if a.checker == 'local' else check_tm(a, cands, f'{runid}/r{k}')
+                    res = check_local(a, cands) if a.checker == 'local' else check_tm(a, cands, f'{runid}/r{rnd}')
                     break
                 except Exception as e:  # noqa: BLE001
                     print(f'  check failed ({e}); retrying', flush=True)
@@ -436,7 +446,7 @@ def main():
                            proof=s.get('proof'), messages=s['transcript']),
                       open(os.path.join(tdir, f'{gid}.json'), 'w'), indent=1, ensure_ascii=False)
         solved = sum(1 for s in state.values() if s['solved'])
-        print(f'  after round {k}: {solved}/{len(ids)} solved; tokens in {spent["in"]} out {spent["out"]}'
+        print(f'  after round {rnd}: {solved}/{len(ids)} solved; tokens in {spent["in"]} out {spent["out"]}'
               + (f'; ~${cost():.2f}' if a.price_in or a.price_out else ''), flush=True)
     solved = sum(1 for s in state.values() if s['solved'])
     print(f'{label}: {solved}/{len(ids)} solved', flush=True)

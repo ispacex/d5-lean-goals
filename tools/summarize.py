@@ -14,7 +14,11 @@ recs = []
 for p in sorted(glob.glob(os.path.join(root, 'results', '*.jsonl'))):
     recs += [json.loads(ln) for ln in open(p) if ln.strip()]
 by = collections.defaultdict(list)
+api_errors = collections.Counter()
 for r in recs:
+    if r.get('attempt') is None:  # an API failure that did not count as an attempt
+        api_errors[r['model']] += 1
+        continue
     by[r['model']].append(r)
 
 print('| model | solved | ' + ' | '.join(f'{t} ({tiers[t]})' for t in order) +
