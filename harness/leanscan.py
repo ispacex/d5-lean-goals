@@ -10,11 +10,16 @@ import re
 DECL_RE = re.compile(r'^(?:(private|protected|nonrec)\s+)*(theorem|lemma)\s+([^\s(\[{:]+)')
 
 
-def mask_comments(text):
-    """Return text with comments and string literals replaced by spaces (same length, newlines kept)."""
+CHAR_RE = re.compile(r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^\\'\n])'")
+
+
+def mask_state(text):
+    """(masked, unterminated): text with comments, string and char literals replaced by spaces (same length,
+    newlines kept), and whether the text ends inside a comment or a string."""
     out = list(text)
     i, n = 0, len(text)
     depth = 0
+    open_string = False
     while i < n:
         if depth == 0 and text.startswith('--', i):
             j = text.find('\n', i)
@@ -38,17 +43,31 @@ def mask_comments(text):
                 out[i] = ' '
             i += 1
             continue
+        if text[i] == "'" and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] in "_'.!?")):
+            m = CHAR_RE.match(text, i)
+            if m:  # a char literal such as '"' or '\''
+                for k in range(i, m.end()):
+                    out[k] = ' '
+                i = m.end()
+                continue
         if text[i] == '"':
             j = i + 1
             while j < n and text[j] != '"':
                 j += 2 if text[j] == '\\' else 1
+            if j >= n:
+                open_string = True
             for k in range(i, min(j + 1, n)):
                 if text[k] != '\n':
                     out[k] = ' '
             i = j + 1
             continue
         i += 1
-    return ''.join(out)
+    return ''.join(out), depth > 0 or open_string
+
+
+def mask_comments(text):
+    """Text with comments, string and char literals replaced by spaces (same length, newlines kept)."""
+    return mask_state(text)[0]
 
 
 def find_assign(masked, start):

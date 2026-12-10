@@ -1,40 +1,48 @@
 """Turning a model's reply into a candidate Lean file, and the static rules an answer must meet.
 
 The candidate is always built from OUR text of the goal: the file prefix, then the model's auxiliary
-declarations (if any), then the goal's statement exactly as in the source, then the model's proof (the text
-after its `:=`). So the statement cannot be changed by the model; whatever it writes as the header is dropped.
+`theorem`/`lemma` declarations (if any), then the goal's statement exactly as in the source, then the model's
+proof (the text after its `:=`, up to the next top-level line). Whatever header the model writes is dropped.
+
+Static rules (this file) are the first line of defence. The decisive checks are in check.py: the compiled
+target must have the same type (printed with pp.all) as the target of the goal file, and the axioms and type
+messages are taken only from our own appended commands, by position (`lean --json`).
 """
 import json
 import os
 import re
 
-from leanscan import declarations, mask_comments
+from leanscan import declarations, mask_comments, mask_state
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Allowed axioms of an accepted proof (Lean's three standard axioms).
 ALLOWED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 
-# Words that may not appear in an answer outside comments and strings. Any of them could fake a proof
-# (sorry, admit, axiom, native code, kernel switches) or change how the fixed statement elaborates
-# (new instances, notation, macros, variables, scopes).
+# Words that may not appear anywhere in the compiled model text, outside comments, strings and char
+# literals. Any of them could fake a proof (sorry, admit, axiom, native code, kernel switches), hide or fake
+# messages (#-commands), or change how the fixed statement elaborates (instances, notation, macros, scopes).
 FORBIDDEN = [
-    (r'\bsorry\b', 'sorry'),
+    (r'\bsorry\b|\bsorryAx\b', 'sorry'),
     (r'\badmit\b', 'admit'),
     (r'\baxiom\b', 'axiom'),
-    (r'\bnative_decide\b', 'native_decide'),
-    (r'\bdecide\s*\+\s*native\b|\bdecide\s*\(\s*config', 'native decide'),
-    (r'\bofReduceBool\b|\bimplemented_by\b|\bextern\b|\bunsafe\b', 'native code / unsafe'),
+    (r'\bnative_decide\b|\bnative\s*:=|\+\s*native\b|\bdecide\s*\(\s*config', 'native decide'),
+    (r'\bofReduceBool\b|\bofReduceNat\b|\btrustCompiler\b|\bimplemented_by\b|\bextern\b|\bunsafe\b|\bopaque\b',
+     'native code / unsafe / opaque'),
     (r'\bdebug\.', 'debug option'),
     (r'\bvariable\b|\binclude\b|\bomit\b', 'variable/include/omit'),
-    (r'\binstance\b|\battribute\b', 'instance/attribute'),
-    (r'^\s*(local\s+|scoped\s+)?(notation|infix|infixl|infixr|prefix|postfix|macro|macro_rules|syntax|elab|'
-     r'elab_rules|declare_syntax_cat)\b', 'notation/macro/syntax'),
-    (r'^\s*(namespace|section|end|import|module|universe)\b', 'scope command'),
-    (r'^open\b', 'top-level open (it would change how the fixed statement is read; use `open ... in` inside the proof)'),
-    (r'\brun_cmd\b|\brun_tac\b|\brun_elab\b|#eval\b|#exit\b', 'meta command'),
-    (r'\bLean\.Elab\b|\bLean\.Meta\b|\bLean\.Environment\b', 'meta-programming'),
+    (r'\binstance\b|\battribute\b|\bderiving\b', 'instance/attribute'),
+    (r'@\[(?!\s*simp\s*\])', 'attribute other than @[simp]'),
+    (r'\b(local|scoped|notation|infix|infixl|infixr|prefix|postfix|macro|macro_rules|syntax|elab|elab_rules|'
+     r'declare_syntax_cat|export)\b', 'notation/macro/syntax/export'),
+    (r'\b(namespace|section|end|import|module|universe|mutual)\b', 'scope command'),
+    (r'#[A-Za-z_]', '#-command'),
+    (r'\brun_cmd\b|\brun_tac\b|\brun_elab\b|\bby_elab\b', 'meta command'),
+    (r'\bLean\.Elab\b|\bLean\.Meta\b|\bLean\.Environment\b|\bLean\.Kernel\b', 'meta-programming'),
 ]
+# extra rule for auxiliary lemmas: they come before the fixed statement
+FORBIDDEN_HELPERS = [(r'\bopen\b', '`open` in an auxiliary lemma (use full names or `open ... in` inside the '
+                      'main proof)')]
 ALLOWED_SET_OPTIONS = {'maxHeartbeats', 'maxRecDepth', 'synthInstance.maxHeartbeats'}
 
 
@@ -66,11 +74,16 @@ def extract_code(reply):
     return (lean or blocks)[-1]
 
 
-def static_problems(code):
-    """Problems that reject an answer before it is compiled."""
-    masked = mask_comments(code)
+def static_problems(code, helper=False):
+    """Problems that reject one piece of model text (an auxiliary lemma or the main proof) before it is
+    compiled. Every piece that is compiled must pass this on its own."""
     probs = []
-    for pat, what in FORBIDDEN:
+    if re.search(r'(?<![A-Za-z0-9_])r#*"', code):
+        probs.append('forbidden: raw string literal')
+    masked, unterminated = mask_state(code)
+    if unterminated:
+        probs.append('forbidden: unterminated comment or string')
+    for pat, what in FORBIDDEN + (FORBIDDEN_HELPERS if helper else []):
         if re.search(pat, masked, re.M):
             probs.append(f'forbidden: {what}')
     for m in re.finditer(r'\bset_option\s+(\S+)', masked):
@@ -79,14 +92,26 @@ def static_problems(code):
     return probs
 
 
+def cut_at_top_level(piece):
+    """The piece up to (not including) its next column-0 line after the first one: later top-level text is
+    not part of this declaration and is dropped."""
+    masked = mask_comments(piece)
+    lines = piece.split('\n')
+    mlines = masked.split('\n')
+    for i in range(1, len(lines)):
+        if mlines[i][:1] not in ('', ' ', '\t'):
+            return '\n'.join(lines[:i]).rstrip()
+    return piece.rstrip()
+
+
 def splice(goal, code):
-    """(candidate_text, helpers_first_line, error, model_part).
+    """(candidate_text, helpers_first_line, error, problems).
 
     The model's declaration of the goal name is found and its header replaced by the goal's own header. Of the
     text before it only `theorem`/`lemma` declarations whose names are not already in the file prefix are
-    kept (models often repeat the file; repeated declarations, `namespace`, `variable`, `open` lines etc. are
-    dropped, never compiled). `model_part` is all the model text that is compiled: check it with
-    static_problems."""
+    kept; the main proof is the text after the model's `:=` up to the next top-level line. Everything else the
+    model wrote (repeats of the file, `namespace`, `variable`, `open` lines, trailing commands) is dropped,
+    never compiled. `problems` lists the static rule violations of the compiled pieces (each checked alone)."""
     name = goal['name']
     ds = declarations(code)
     tgt = [d for d in ds if d['name'] == name]
@@ -99,18 +124,28 @@ def splice(goal, code):
             ds = declarations(code)
             tgt = [d for d in ds if d['name'] == name]
     if not tgt:
-        return None, None, f'no top-level `theorem {name}` found in the answer', None
+        return None, None, f'no top-level `theorem {name}` found in the answer', []
     d = tgt[-1]
     if d['assign'] < 0:
-        return None, None, f'no `:=` after `theorem {name}`', None
+        return None, None, f'no `:=` after `theorem {name}`', []
     prefix = goal_prefix(goal)
     known = {x['name'] for x in declarations(prefix)}
-    helpers = [code[h['start']:h['end']] for h in ds
+    helpers = [cut_at_top_level(code[h['start']:h['end']]) for h in ds
                if h['end'] <= d['start'] and h['name'] not in known and h['name'] != name]
-    proof = code[d['assign']:].rstrip()
+    proof = cut_at_top_level(code[d['assign']:])
+    probs = []
+    for h in helpers:
+        probs += static_problems(h, helper=True)
+    probs += static_problems(proof)
     text = prefix
     helper_line = prefix.count('\n') + 1
     for h in helpers:
-        text += h.rstrip() + '\n\n'
+        text += h + '\n\n'
+    start = len(text)
     text += goal['header'] + ' ' + proof + '\n'
-    return text, helper_line, None, '\n\n'.join(helpers + [proof])
+    # the fixed statement must be read back as the one declaration `name` starting where we put it
+    again = [x for x in declarations(text) if x['name'] == name]
+    if (len(again) != 1 or again[0]['start'] != start
+            or text[again[0]['start']:again[0]['assign']].rstrip() != goal['header']):
+        probs.append('forbidden: the answer changes how the fixed statement is read')
+    return text, helper_line, None, sorted(set(probs))

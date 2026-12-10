@@ -320,6 +320,8 @@ def main():
     if os.path.exists(a.out):
         for ln in open(a.out):
             r = json.loads(ln)
+            if r['model'] == label and r['goal'] in state and r.get('attempt') is None:
+                state[r['goal']]['api_errors'] = state[r['goal']].get('api_errors', 0) + 1
             if r['model'] == label and r['goal'] in state and r.get('attempt'):
                 s = state[r['goal']]
                 s['attempts'] = max(s['attempts'], r['attempt'])
@@ -336,15 +338,20 @@ def main():
     def ask(gid):
         s = state[gid]
         g = goals[gid]
-        if s['conv'] is None:
-            s['conv'] = prov.new_conversation(g)
-            text = TASK.format(toolchain=toolchain, rev=meta['group_dimension_rev'][:12], name=g['name'],
-                               file=goal_text(g))
-        else:
-            text = s['feedback']
         try:
+            if s['conv'] is None:
+                s['conv'] = prov.new_conversation(g)
+                text = TASK.format(toolchain=toolchain, rev=meta['group_dimension_rev'][:12], name=g['name'],
+                                   file=goal_text(g))
+                if s.get('feedback'):  # a restarted conversation still gets the last errors
+                    text += '\n\nAn earlier answer was rejected:\n' + s['feedback']
+            else:
+                text = s['feedback']
             reply, usage = prov.ask(s['conv'], text)
+            if usage.get('finish_reason') == 'turn_timeout':
+                s['conv'] = None  # a stopped OMOS turn may still post records: never reuse that chat
         except Exception as e:  # noqa: BLE001
+            s['conv'] = None
             return gid, None, dict(error=str(e)[:1000])
         s['transcript'].append({'role': 'user', 'content': text})
         s['transcript'].append({'role': 'assistant', 'content': reply, 'usage': usage})
@@ -383,9 +390,7 @@ def main():
                     # an API failure is not the model's answer: it does not use up an attempt
                     s['attempts'] = k - 1
                     rec['attempt'] = None
-                s['feedback'] = None
-                s['conv'] = None  # start over with the task
-                s['transcript'] = []
+                s['conv'] = None  # start over with the task (and the last errors, if any)
                 continue
             code = extract_code(reply)
             if code is None:
@@ -393,12 +398,11 @@ def main():
                 s['feedback'] = FEEDBACK.format(reason='no ```lean block found', details='', hl='?',
                                                 name=g['name'])
                 continue
-            text, hl, err, part = splice(g, code)
+            text, hl, err, probs = splice(g, code)
             if err:
                 rec['reason'] = 'no_target'
                 s['feedback'] = FEEDBACK.format(reason=err, details='', hl='?', name=g['name'])
                 continue
-            probs = static_problems(part)
             if probs:
                 rec['reason'] = 'forbidden'
                 rec['detail'] = probs
@@ -444,7 +448,7 @@ def main():
             s = state[gid]
             json.dump(dict(goal=gid, model=label, solved=s['solved'], attempts=s['attempts'],
                            proof=s.get('proof'), messages=s['transcript']),
-                      open(os.path.join(tdir, f'{gid}.json'), 'w'), indent=1, ensure_ascii=False)
+                      open(os.path.join(tdir, f'{gid}.{runid}.json'), 'w'), indent=1, ensure_ascii=False)
         solved = sum(1 for s in state.values() if s['solved'])
         print(f'  after round {rnd}: {solved}/{len(ids)} solved; tokens in {spent["in"]} out {spent["out"]}'
               + (f'; ~${cost():.2f}' if a.price_in or a.price_out else ''), flush=True)
