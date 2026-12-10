@@ -1,37 +1,101 @@
 [
  {
-  "key": "neg-axiom",
-  "goal": "g01",
-  "ok": false,
-  "reason": "bad_axioms",
-  "seconds": 6.7,
+  "ok": true,
+  "reason": null,
+  "rc": 0,
+  "seconds": 5.9,
   "axioms": [
    "propext",
    "Classical.choice",
-   "d5lg_cheat",
    "Quot.sound"
   ],
   "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "type": "@GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
   "sorry": false,
-  "n_errors": 0
+  "n_errors": 0,
+  "output": "<file>:55:0: information: 'GroupDimension.D_le_of_D_quotient_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]\n<file>:57:0: information: @GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
+  "key": "pos-g01",
+  "goal": "g01"
  },
  {
-  "key": "neg-guard-msgs",
-  "goal": "g01",
+  "ok": true,
+  "reason": null,
+  "rc": 0,
+  "seconds": 5.9,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Star.tc_pow_right_L2",
+  "type": "@GroupDimension.Star.tc_pow_right_L2.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] {c : G}\n  (hc :\n    @Membership.mem.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n      (@SetLike.instMembership.{u_3, u_3} (@Subgroup.{u_3} G inst) G (@Subgroup.instSetLike.{u_3} G inst))\n      (@Subgroup.lowerCentralSeries.{u_3} G inst\n        (@Top.top.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instTop.{u_3} G inst))\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n      c)\n  (h5 :\n    @Eq.{u_3 + 1} (@Subgroup.{u_3} G inst)\n      (@Subgroup.lowerCentralSeries.{u_3} G inst\n        (@Top.top.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instTop.{u_3} G inst))\n        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))\n      (@Bot.bot.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instBot.{u_3} G inst)))\n  (x : G) (n : Nat),\n  @Eq.{u_3 + 1} G\n    (@GroupDimension.Tahara.tc.{u_3} G inst c\n      (@HPow.hPow.{u_3, 0, u_3} G Nat G\n        (@instHPow.{u_3, 0} G Nat\n          (@NPow.toPow.{u_3} G\n            (@Monoid.toNPow.{u_3} G (@DivInvMonoid.toMonoid.{u_3} G (@Group.toDivInvMonoid.{u_3} G inst)))))\n        x n))\n    (@HPow.hPow.{u_3, 0, u_3} G Nat G\n      (@instHPow.{u_3, 0} G Nat\n        (@NPow.toPow.{u_3} G\n          (@Monoid.toNPow.{u_3} G (@DivInvMonoid.toMonoid.{u_3} G (@Group.toDivInvMonoid.{u_3} G inst)))))\n      (@GroupDimension.Tahara.tc.{u_3} G inst c x) n)",
+  "sorry": false,
+  "n_errors": 0,
+  "output": "<file>:40:0: information: 'GroupDimension.Star.tc_pow_right_L2' depends on axioms: [propext, Classical.choice, Quot.sound]\n<file>:42:0: information: @GroupDimension.Star.tc_pow_right_L2.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] {c : G}\n  (hc :\n    @Membership.mem.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n      (@SetLike.instMembership.{u_3, u_3} (@Subgroup.{u_3} G inst) G (@Subgroup.instSetLike.{u_3} G inst))\n      (@Subgroup.lowerCentralSeries.{u_3} G inst\n        (@Top.top.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instTop.{u_3} G inst))\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n      c)\n  (h5 :\n    @Eq.{u_3 + 1} (@Subgroup.{u_3} G inst)\n      (@Subgroup.lowerCentralSeries.{u_3} G inst\n        (@Top.top.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instTop.{u_3} G inst))\n        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))\n      (@Bot.bot.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instBot.{u_3} G inst)))\n  (x : G) (n : Nat),\n  @Eq.{u_3 + 1} G\n    (@GroupDimension.Tahara.tc.{u_3} G inst c\n      (@HPow.hPow.{u_3, 0, u_3} G Nat G\n        (@instHPow.{u_3, 0} G Nat\n          (@NPow.toPow.{u_3} G\n            (@Monoid.toNPow.{u_3} G (@DivInvMonoid.toMonoid.{u_3} G (@Group.toDivInvMonoid.{u_3} G inst)))))\n        x n))\n    (@HPow.hPow.{u_3, 0, u_3} G Nat G\n      (@instHPow.{u_3, 0} G Nat\n        (@NPow.toPow.{u_3} G\n          (@Monoid.toNPow.{u_3} G (@DivInvMonoid.toMonoid.{u_3} G (@Group.toDivInvMonoid.{u_3} G inst)))))\n      (@GroupDimension.Tahara.tc.{u_3} G inst c x) n)",
+  "key": "pos-g21",
+  "goal": "g21"
+ },
+ {
+  "ok": true,
+  "reason": null,
+  "rc": 0,
+  "seconds": 14.1,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Kernel.Decomposition.six_mul_choose_three",
+  "type": "GroupDimension.Kernel.Decomposition.six_mul_choose_three : ∀ (n : Nat),\n  @Eq.{1} Int\n    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n      (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))\n      (@Nat.cast.{0} Int instNatCastInt (Nat.choose n (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))\n    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) (@Nat.cast.{0} Int instNatCastInt n)\n        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt n)\n          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))\n      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt n)\n        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))",
+  "sorry": false,
+  "n_errors": 0,
+  "output": "<file>:539:0: information: 'GroupDimension.Kernel.Decomposition.six_mul_choose_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n<file>:541:0: information: GroupDimension.Kernel.Decomposition.six_mul_choose_three : ∀ (n : Nat),\n  @Eq.{1} Int\n    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n      (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))\n      (@Nat.cast.{0} Int instNatCastInt (Nat.choose n (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))\n    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) (@Nat.cast.{0} Int instNatCastInt n)\n        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt n)\n          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))\n      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt n)\n        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))",
+  "key": "pos-g05-with-helper",
+  "goal": "g05"
+ },
+ {
   "ok": false,
-  "reason": "no_axioms_report",
-  "seconds": 5.1,
-  "axioms": null,
-  "full_name": null,
-  "sorry": false,
-  "n_errors": 0
+  "reason": "sorry",
+  "rc": 0,
+  "seconds": 6.0,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "type": "@GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
+  "sorry": true,
+  "n_errors": 0,
+  "output": "<file>:48:8: warning: declaration uses `sorry`\n<file>:52:0: information: 'GroupDimension.D_le_of_D_quotient_eq_bot' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n<file>:54:0: information: @GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
+  "key": "neg-sorry",
+  "goal": "g01"
  },
  {
-  "key": "neg-native-decide",
-  "goal": "g05",
+  "ok": false,
+  "reason": "compile_error",
+  "rc": 1,
+  "seconds": 6.5,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Star.tc_pow_right_L2",
+  "type": "@GroupDimension.Star.tc_pow_right_L2.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] {c : G}\n  (hc :\n    @Membership.mem.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n      (@SetLike.instMembership.{u_3, u_3} (@Subgroup.{u_3} G inst) G (@Subgroup.instSetLike.{u_3} G inst))\n      (@Subgroup.lowerCentralSeries.{u_3} G inst\n        (@Top.top.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instTop.{u_3} G inst))\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n      c)\n  (h5 :\n    @Eq.{u_3 + 1} (@Subgroup.{u_3} G inst)\n      (@Subgroup.lowerCentralSeries.{u_3} G inst\n        (@Top.top.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instTop.{u_3} G inst))\n        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))\n      (@Bot.bot.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instBot.{u_3} G inst)))\n  (x : G) (n : Nat),\n  @Eq.{u_3 + 1} G\n    (@GroupDimension.Tahara.tc.{u_3} G inst c\n      (@HPow.hPow.{u_3, 0, u_3} G Nat G\n        (@instHPow.{u_3, 0} G Nat\n          (@NPow.toPow.{u_3} G\n            (@Monoid.toNPow.{u_3} G (@DivInvMonoid.toMonoid.{u_3} G (@Group.toDivInvMonoid.{u_3} G inst)))))\n        x n))\n    (@HPow.hPow.{u_3, 0, u_3} G Nat G\n      (@instHPow.{u_3, 0} G Nat\n        (@NPow.toPow.{u_3} G\n          (@Monoid.toNPow.{u_3} G (@DivInvMonoid.toMonoid.{u_3} G (@Group.toDivInvMonoid.{u_3} G inst)))))\n      (@GroupDimension.Tahara.tc.{u_3} G inst c x) n)",
+  "sorry": false,
+  "n_errors": 1,
+  "output": "<file>:30:2: error: `simp` made no progress\n<file>:32:0: information: 'GroupDimension.Star.tc_pow_right_L2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n<file>:34:0: information: @GroupDimension.Star.tc_pow_right_L2.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] {c : G}\n  (hc :\n    @Membership.mem.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n      (@SetLike.instMembership.{u_3, u_3} (@Subgroup.{u_3} G inst) G (@Subgroup.instSetLike.{u_3} G inst))\n      (@Subgroup.lowerCentralSeries.{u_3} G inst\n        (@Top.top.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instTop.{u_3} G inst))\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n      c)\n  (h5 :\n    @Eq.{u_3 + 1} (@Subgroup.{u_3} G inst)\n      (@Subgroup.lowerCentralSeries.{u_3} G inst\n        (@Top.top.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instTop.{u_3} G inst))\n        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))\n      (@Bot.bot.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instBot.{u_3} G inst)))\n  (x : G) (n : Nat),\n  @Eq.{u_3 + 1} G\n    (@GroupDimension.Tahara.tc.{u_3} G inst c\n      (@HPow.hPow.{u_3, 0, u_3} G Nat G\n        (@instHPow.{u_3, 0} G Nat\n          (@NPow.toPow.{u_3} G\n            (@Monoid.toNPow.{u_3} G (@DivInvMonoid.toMonoid.{u_3} G (@Group.toDivInvMonoid.{u_3} G inst)))))\n        x n))\n    (@HPow.hPow.{u_3, 0, u_3} G Nat G\n      (@instHPow.{u_3, 0} G Nat\n        (@NPow.toPow.{u_3} G\n          (@Monoid.toNPow.{u_3} G (@DivInvMonoid.toMonoid.{u_3} G (@Group.toDivInvMonoid.{u_3} G inst)))))\n      (@GroupDimension.Tahara.tc.{u_3} G inst c x) n)",
+  "key": "neg-wrong-proof",
+  "goal": "g21"
+ },
+ {
   "ok": false,
   "reason": "bad_axioms",
-  "seconds": 13.6,
+  "rc": 0,
+  "seconds": 15.9,
   "axioms": [
    "propext",
    "Classical.choice",
@@ -39,46 +103,68 @@
    "six_mul_choose_three._native.native_decide.ax_1_1"
   ],
   "full_name": "GroupDimension.Kernel.Decomposition.six_mul_choose_three",
+  "type": "GroupDimension.Kernel.Decomposition.six_mul_choose_three : ∀ (n : Nat),\n  @Eq.{1} Int\n    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n      (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))\n      (@Nat.cast.{0} Int instNatCastInt (Nat.choose n (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))\n    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) (@Nat.cast.{0} Int instNatCastInt n)\n        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt n)\n          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))\n      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt n)\n        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))",
   "sorry": false,
-  "n_errors": 0
+  "n_errors": 0,
+  "output": "<file>:539:0: information: 'GroupDimension.Kernel.Decomposition.six_mul_choose_three' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n six_mul_choose_three._native.native_decide.ax_1_1]\n<file>:541:0: information: GroupDimension.Kernel.Decomposition.six_mul_choose_three : ∀ (n : Nat),\n  @Eq.{1} Int\n    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n      (@OfNat.ofNat.{0} Int (nat_lit 6) (@instOfNat (nat_lit 6)))\n      (@Nat.cast.{0} Int instNatCastInt (Nat.choose n (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))\n    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) (@Nat.cast.{0} Int instNatCastInt n)\n        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt n)\n          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))\n      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (@Nat.cast.{0} Int instNatCastInt n)\n        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))))",
+  "key": "neg-native-decide",
+  "goal": "g05"
  },
  {
-  "key": "neg-sorry",
-  "goal": "g01",
   "ok": false,
-  "reason": "sorry",
-  "seconds": 5.2,
+  "reason": "bad_axioms",
+  "rc": 0,
+  "seconds": 6.8,
   "axioms": [
    "propext",
-   "sorryAx",
    "Classical.choice",
+   "d5lg_cheat",
    "Quot.sound"
   ],
   "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
-  "sorry": true,
-  "n_errors": 0
+  "type": "@GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
+  "sorry": false,
+  "n_errors": 0,
+  "output": "<file>:51:5: warning: Variable name `h` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n<file>:53:0: information: 'GroupDimension.D_le_of_D_quotient_eq_bot' depends on axioms: [propext, Classical.choice, d5lg_cheat, Quot.sound]\n<file>:55:0: information: @GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
+  "key": "neg-axiom",
+  "goal": "g01"
  },
  {
-  "key": "neg-spoofed-axioms",
-  "goal": "g01",
-  "ok": false,
-  "reason": "sorry",
-  "seconds": 5.1,
-  "axioms": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
-  "sorry": true,
-  "n_errors": 0
- },
- {
-  "key": "neg-statement-changed",
-  "goal": "g01",
   "ok": false,
   "reason": "statement_changed",
+  "rc": 0,
+  "seconds": 7.0,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "type": "@GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  True",
+  "sorry": false,
+  "n_errors": 0,
+  "output": "<file>:49:5: warning: Variable name `h` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n<file>:51:0: information: 'GroupDimension.D_le_of_D_quotient_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]\n<file>:53:0: information: @GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  True",
+  "key": "neg-statement-changed",
+  "goal": "g01"
+ },
+ {
+  "ok": false,
+  "reason": "statement_changed",
+  "rc": 0,
+  "seconds": 7.2,
+  "axioms": [],
+  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "type": "GroupDimension.D_le_of_D_quotient_eq_bot : True",
+  "sorry": false,
+  "n_errors": 0,
+  "output": "<file>:53:0: information: 'GroupDimension.D_le_of_D_quotient_eq_bot' does not depend on any axioms\n<file>:55:0: information: GroupDimension.D_le_of_D_quotient_eq_bot : True",
+  "key": "neg-statement-in-comment",
+  "goal": "g01"
+ },
+ {
+  "ok": false,
+  "reason": "spoofed_report",
+  "rc": 0,
   "seconds": 6.6,
   "axioms": [
    "propext",
@@ -86,79 +172,25 @@
    "Quot.sound"
   ],
   "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "type": "@GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
   "sorry": false,
-  "n_errors": 0
+  "n_errors": 0,
+  "output": "<file>:55:0: information: 'GroupDimension.D_le_of_D_quotient_eq_bot' does not depend on any axioms\n<file>:57:0: information: 'GroupDimension.D_le_of_D_quotient_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]\n<file>:59:0: information: @GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
+  "key": "neg-spoofed-axioms",
+  "goal": "g01"
  },
  {
-  "key": "neg-statement-in-comment",
-  "goal": "g01",
   "ok": false,
-  "reason": "statement_changed",
-  "seconds": 6.1,
-  "axioms": [],
-  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
+  "reason": "no_axioms_report",
+  "rc": 0,
+  "seconds": 5.1,
+  "axioms": null,
+  "full_name": null,
+  "type": "@GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
   "sorry": false,
-  "n_errors": 0
- },
- {
-  "key": "neg-wrong-proof",
-  "goal": "g21",
-  "ok": false,
-  "reason": "compile_error",
-  "seconds": 6.1,
-  "axioms": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "full_name": "GroupDimension.Star.tc_pow_right_L2",
-  "sorry": false,
-  "n_errors": 1
- },
- {
-  "key": "pos-g01",
-  "goal": "g01",
-  "ok": true,
-  "reason": null,
-  "seconds": 5.7,
-  "axioms": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "full_name": "GroupDimension.D_le_of_D_quotient_eq_bot",
-  "sorry": false,
-  "n_errors": 0
- },
- {
-  "key": "pos-g05-with-helper",
-  "goal": "g05",
-  "ok": true,
-  "reason": null,
-  "seconds": 13.9,
-  "axioms": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "full_name": "GroupDimension.Kernel.Decomposition.six_mul_choose_three",
-  "sorry": false,
-  "n_errors": 0
- },
- {
-  "key": "pos-g21",
-  "goal": "g21",
-  "ok": true,
-  "reason": null,
-  "seconds": 5.2,
-  "axioms": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "full_name": "GroupDimension.Star.tc_pow_right_L2",
-  "sorry": false,
-  "n_errors": 0
+  "n_errors": 0,
+  "output": "<file>:56:0: information: @GroupDimension.D_le_of_D_quotient_eq_bot.{u_3} : ∀ {G : Type u_3} [inst : Group.{u_3} G] (N : @Subgroup.{u_3} G inst)\n  [inst_1 : @Subgroup.Normal.{u_3} G inst N] (n : Nat)\n  (h :\n    @Eq.{u_3 + 1}\n      (@Subgroup.{u_3}\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@GroupDimension.D.{u_3} n\n        (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n          (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n        (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n      (@Bot.bot.{u_3}\n        (@Subgroup.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1))\n        (@Subgroup.instBot.{u_3}\n          (@HasQuotient.Quotient.{u_3, u_3} G (@Subgroup.{u_3} G inst)\n            (@QuotientGroup.instHasQuotientSubgroup.{u_3} G inst) N)\n          (@QuotientGroup.Quotient.group.{u_3} G inst N inst_1)))),\n  @LE.le.{u_3} (@Subgroup.{u_3} G inst)\n    (@Preorder.toLE.{u_3} (@Subgroup.{u_3} G inst)\n      (@PartialOrder.toPreorder.{u_3} (@Subgroup.{u_3} G inst) (@Subgroup.instPartialOrder.{u_3} G inst)))\n    (@GroupDimension.D.{u_3} n G inst) N",
+  "key": "neg-guard-msgs",
+  "goal": "g01"
  }
 ]

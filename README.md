@@ -38,7 +38,7 @@ Settings: Mistral API, `reasoning_effort: high` (without it Magistral answers wi
 
 **Both Magistral runs are incomplete, and the table counts only what happened.** The Mistral account hit
 its spending cap (HTTP 402 "API budget exhausted") during round 5 (medium) and round 7 (small), so
-magistral-medium-latest got 2–5 answers per goal and magistral-small-latest 5–6, not 8. Also, 14 answers
+magistral-medium-latest got 2–5 answers per goal and magistral-small-latest 5–6, not 8. Also, 15 requests
 were lost to a harness bug, fixed since: after an answer with an empty text part (all tokens spent on
 reasoning), the next request was refused (HTTP 400). Failed requests are listed as "API failures" and are
 not counted as answers. Cost at list prices ($2/$5 and $0.5/$1.5 per M tokens): about $12.3 and $3.2.
@@ -106,7 +106,12 @@ Per goal:
    `extern`, `unsafe`, `opaque`), `instance`, `attribute`, attributes other than `@[simp]`,
    `variable`/`include`/`omit`, `local`/`scoped`, notation/macro/syntax/elab/`export`,
    `namespace`/`section`/`end`/`universe`/`mutual`, any `#`-command, `run_cmd`/`run_tac`, raw strings,
-   `set_option` other than `maxHeartbeats`/`maxRecDepth`; auxiliary lemmas may not use `open`.
+   `set_option` other than `maxHeartbeats`/`maxRecDepth`/`synthInstance.maxHeartbeats`; auxiliary lemmas may
+   not use `open`. The dangerous part of this list (`sorry`, `admit`, `axiom`, native/unsafe code,
+   notation/macro/syntax/elab, `#`-commands, meta-programming, attributes, `set_option`) is also checked on
+   the **raw** text, comments and strings included, and `«…»` identifiers and interpolated strings (`s!"…"`)
+   are rejected: so no disagreement between our comment/string scanner and Lean's lexer can hide them. An
+   honest answer that merely mentions `sorry` in a comment is rejected too; that is the price.
    The fixed statement must still be read back as the one declaration of the name where we placed it.
 4. Compile: `lake env lean --json` in the pinned group-dimension checkout, with
    `#print axioms <name>` and `set_option pp.all true in #check @<name>` appended. Accepted iff Lean exits 0,
@@ -118,12 +123,18 @@ Per goal:
    goal**, as in the November 2026 test. The conversation keeps the task, the last answer and its errors.
    An API failure does not use up an answer (up to 3 per goal).
 
-Controls ([`tests/`](tests), wiki-703 style): `tests/test_static.py` feeds 19 crafted cheating answers to
+Controls ([`tests/`](tests), wiki-703 style): `tests/test_static.py` feeds 22 crafted cheating answers to
 the static rules (all rejected) and checks that all 35 reference proofs pass them;
-`tests/make_controls.py` writes 11 candidate files that bypass the static rules (sorry, a wrong proof,
+`tests/make_controls.py` writes 11 candidate files that bypass the static rules, 8 cheats (sorry, a wrong proof,
 `native_decide`, a new axiom, a changed statement, a statement hidden in a comment, a spoofed axioms
-message, `#guard_msgs`) plus 3 genuine proofs. The checker rejects all 8 negatives and accepts the 3
-positives ([`checks/controls.json`](checks/controls.json)).
+message, `#guard_msgs`) and 3 genuine proofs. The checker rejects all 8 negatives and accepts the 3
+positives ([`checks/controls.json`](checks/controls.json), tm job 20261210-032945-d5lg-controls2); the spoof
+control is a genuine proof plus a forged report, so only the spoof detector can reject it.
+
+Limit: step 4 elaborates the candidate file itself, so a candidate that redefines `#print axioms` or
+`#check` (with `macro_rules`, `elab_rules`, …) could forge the appended reports; only step 3 stops that,
+which is why its meta-command rules work on the raw text. A checker that reads the compiled environment in
+a separate process (lean4checker-style) would not depend on that; it is not done here.
 
 Each run appends one record per attempt to its `--out` file (here `results/<model>.jsonl`): goal, tier,
 model, attempt, success, reason (`compile_error`, `forbidden`, `no_code`, `no_target`, `timeout`,
@@ -149,7 +160,7 @@ Run a model (any OpenAI-compatible endpoint):
 
 ```bash
 python3 harness/run.py --provider openai --base-url https://api.mistral.ai/v1 \
-    --model magistral-medium-latest --reasoning-effort high --api-key-file ~/.config/mistral/api-key --checker local --gd ./gd \
+    --model magistral-medium-latest --reasoning-effort high --max-tokens 40000 --api-key-file ~/.config/mistral/api-key --checker local --gd ./gd \
     --out results/magistral-medium-latest.jsonl
 python3 tools/summarize.py --goals
 ```

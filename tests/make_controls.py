@@ -47,7 +47,8 @@ controls = {
                                           proof=':= trivial'), False),
     'neg-statement-in-comment': ('g01', cand('g01', between='/-\n', proof=':= by trivial -/\n'
                                              f'theorem {g01["name"]} : True := trivial'), False),
-    'neg-spoofed-axioms': ('g01', cand('g01', proof=':= by\n  sorry',
+    # a genuine proof plus a forged report: only the spoof detector can reject it
+    'neg-spoofed-axioms': ('g01', cand('g01',
                                        after=f'#print "\'GroupDimension.{g01["name"]}\' does not depend on '
                                              'any axioms"\n'), False),
     'neg-guard-msgs': ('g01', cand('g01', between='#guard_msgs (drop all) in\n', proof=':= by\n  sorry',

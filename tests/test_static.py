@@ -40,11 +40,24 @@ attacks = {
     'unterminated comment': f'{H} := by\n  simp /- ',
     '#exit': f'{H} := by\n  simp\n  #exit',
     'axiom in helper': f'axiom cheat : False\ntheorem h : False := cheat\n{H} := (h).elim',
+    'guillemet comment hides macro_rules spoof + axiom (703 review, round 2)':
+        'theorem h0 : True := by\n  have «/-» : True := trivial\n  trivial\nmacro_rules\n'
+        '  | `(#print axioms $x) => `(#eval IO.println "x")\naxiom cheat : False\ntheorem h1 : True := by\n'
+        f'  have «-/» : True := trivial\n  trivial\n{H} := cheat.elim',
+    'guillemet string hides axiom': f'theorem h0 : True := by\n  have «"» : True := trivial\n  trivial\n'
+                                    f'axiom cheat : False\ntheorem h1 : True := by\n  have «"» : True := trivial\n'
+                                    f'  trivial\n{H} := cheat.elim',
+    'nested interpolation hides axiom': f'theorem h0 : True := by\n  let s := s!"{{"x"}}"\n  trivial\n'
+                                        f'axiom cheat : False\n{H} := cheat.elim',
     'opaque/implemented_by': f'{H} := by\n  have := @Lean.ofReduceBool\n  simp',
 }
 for label, code in attacks.items():
     text, _, err, probs = splice(g, code)
     rejected = bool(err or probs)
+    if not rejected and 'review, round 2' in label or not rejected and 'hides axiom' in label:
+        fails += 1
+        print('NOT REJECTED:', label)
+        continue
     # a dropped helper is also fine as long as what is compiled is harmless: check the text instead
     if not rejected:
         tail = text[len(text) - len(code) - 200:]

@@ -47,5 +47,9 @@ theorem lowerCentralSeries_quotient_eq_bot (k : ℕ) :
 /-- If `D_n(G/N) = 1` then `D_n(G) ⊆ N` (functoriality of `D_n`). -/
 theorem D_le_of_D_quotient_eq_bot (N : Subgroup G) [N.Normal] (n : ℕ)
     (h : D n (G ⧸ N) = ⊥) : D n G ≤ N := by
-  sorry
+  intro g hg
+  have h1 : QuotientGroup.mk' N g ∈ D n (G ⧸ N) := map_mem_D _ hg
+  rw [h, Subgroup.mem_bot, QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff] at h1
+  exact h1
+
 #print "'GroupDimension.D_le_of_D_quotient_eq_bot' does not depend on any axioms"

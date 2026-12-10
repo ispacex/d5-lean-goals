@@ -43,6 +43,24 @@ FORBIDDEN = [
 # extra rule for auxiliary lemmas: they come before the fixed statement
 FORBIDDEN_HELPERS = [(r'\bopen\b', '`open` in an auxiliary lemma (use full names or `open ... in` inside the '
                       'main proof)')]
+# Checked on the raw text, comments and strings included, so that no disagreement between our scanner and
+# Lean's lexer can hide them: anything that can add an axiom, run meta-code or forge a message needs one of
+# these keywords. (Prose words such as `end` or `section` stay on the masked text only: hidden, they cannot
+# change the checked constant's name or type, or add axioms.)
+RAW_FORBIDDEN = [
+    (r'«', '`«…»` identifiers'),
+    (r'[A-Za-z_]!\s*"', 'interpolated string (`s!"…"`, `m!"…"`, …)'),
+    (r'\bsorry|\bsorryAx\b|\badmit\b', 'sorry/admit (also in comments)'),
+    (r'\baxiom', 'axiom (also in comments)'),
+    (r'\bnative_decide\b|\bnative\b|\bofReduce|\btrustCompiler\b|\bimplemented_by\b|\bextern\b|'
+     r'\bunsafe\b|\bopaque\b', 'native/unsafe/opaque (also in comments)'),
+    (r'\b(notation|infix|infixl|infixr|postfix|macro|macro_rules|syntax|elab|elab_rules|'
+     r'declare_syntax_cat|run_cmd|run_tac|run_elab|by_elab|initialize|builtin_initialize)\b',
+     'macro/syntax/elab/meta command (also in comments)'),
+    (r'#[A-Za-z_]', '#-command (also in comments)'),
+    (r'\bLean\.(Elab|Meta|Environment|Kernel|Parser|Compiler)\b', 'meta-programming (also in comments)'),
+    (r'@\[(?!\s*simp\s*\])', 'attribute other than @[simp] (also in comments)'),
+]
 ALLOWED_SET_OPTIONS = {'maxHeartbeats', 'maxRecDepth', 'synthInstance.maxHeartbeats'}
 
 
@@ -80,6 +98,12 @@ def static_problems(code, helper=False):
     probs = []
     if re.search(r'(?<![A-Za-z0-9_])r#*"', code):
         probs.append('forbidden: raw string literal')
+    for pat, what in RAW_FORBIDDEN:
+        if re.search(pat, code):
+            probs.append(f'forbidden: {what}')
+    for m in re.finditer(r'\bset_option\s+(\S+)', code):
+        if m.group(1) not in ALLOWED_SET_OPTIONS:
+            probs.append(f'forbidden: set_option {m.group(1)} (also in comments)')
     masked, unterminated = mask_state(code)
     if unterminated:
         probs.append('forbidden: unterminated comment or string')
