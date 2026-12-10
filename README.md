@@ -18,7 +18,78 @@ replaced by `sorry`. A prover has to supply the proof; a full Lean compile with 
 
 ## Results
 
-RESULTS_PLACEHOLDER
+First runs, 10 December 2026. Every success below was re-checked with the final checker
+([`checks/recheck-accepted.json`](checks/recheck-accepted.json): 10/10 re-accepted, same type as the goal,
+standard axioms only).
+
+| model | solved | easy (10) | medium (14) | hard (9) | research (2) | answers | answers per goal (max) | prompt tok | completion tok | API failures |
+|---|---|---|---|---|---|---|---|---|---|---|
+| magistral-medium-latest | **7/35** | 4 | 3 | 0 | 0 | 129 | 5 | 0.61 M | 2.21 M | 113 |
+| magistral-small-latest | **3/35** | 2 | 1 | 0 | 0 | 199 | 6 | 1.49 M | 1.64 M | 66 |
+
+| model | status |
+|---|---|
+| Leanstral 1.5 (`mistralai/Leanstral-1.5-119B-A6B`) | **pending (GPU)**: no longer on the Mistral API; ready to run on 4 GPUs with `scripts/leanstral_vllm.sh` |
+| Kimi K3.1 Pro, GLM 5.3, Mistral Large 4 (Open Math OS) | **not run yet**: the platform's VM was saturated by background runs its chat agent started (see notes); harness ready (`--provider omos`) |
+| Claude | not run (no API budget for it here) |
+
+Settings: Mistral API, `reasoning_effort: high` (without it Magistral answers with no reasoning at all),
+`max_tokens` 40000, default temperature; checks on our runner (`--checker tm`).
+
+**Both Magistral runs are incomplete, and the table counts only what happened.** The Mistral account hit
+its spending cap (HTTP 402 "API budget exhausted") during round 5 (medium) and round 7 (small), so
+magistral-medium-latest got 2–5 answers per goal and magistral-small-latest 5–6, not 8. Also, 14 answers
+were lost to a harness bug, fixed since: after an answer with an empty text part (all tokens spent on
+reasoning), the next request was refused (HTTP 400). Failed requests are listed as "API failures" and are
+not counted as answers. Cost at list prices ($2/$5 and $0.5/$1.5 per M tokens): about $12.3 and $3.2.
+
+What the failures look like (reasons per answer): magistral-medium — 103 compile errors, 15 answers without a
+Lean block, 4 rejected by the static rules (`sorry`); magistral-small — 187 compile errors, 7 rejected
+(`sorry`), 2 without a Lean block. By the first error of each rejected compile kept in the transcripts (237): unsolved goals 63, type
+mismatch 36, parse errors 25, failed rewrites 19, unknown identifiers 17, other 77.
+
+Per goal:
+
+| goal | tier | magistral-medium-latest | magistral-small-latest |
+|---|---|---|---|
+| g01 `D_le_of_D_quotient_eq_bot` | easy | ✘ 5 | ✘ 6 |
+| g02 `D_two` | easy | ✘ 4 | ✘ 6 |
+| g03 `eq_one_or_eq_of_mem_zpowers` | easy | ✘ 5 | ✘ 6 |
+| g04 `two_pow_dvd_choose` | easy | ✘ 5 | ✔ 2 |
+| g05 `six_mul_choose_three` | easy | ✘ 5 | ✘ 6 |
+| g06 `choose_three_cast` | easy | ✔ 1 | ✘ 6 |
+| g07 `commutator_mul_central` | easy | ✔ 5 | ✘ 6 |
+| g08 `tc_pow_right` | easy | ✔ 1 | ✔ 4 |
+| g09 `commutator_mem_D` | easy | ✘ 5 | ✘ 6 |
+| g10 `CommGroup.finite_of_pow` | easy | ✔ 4 | ✘ 6 |
+| g11 `lowerCentralSeries_le_map_of_surjective` | medium | ✘ 5 | ✘ 6 |
+| g12 `D_two_le_commutator` | medium | ✘ 4 | ✘ 6 |
+| g13 `mapDomain_mem_augIdeal_pow` | medium | ✘ 5 | ✘ 6 |
+| g14 `conj_pow_eq_of_commute` | medium | ✔ 4 | ✘ 6 |
+| g15 `mem_closure_pair_of_commute` | medium | ✘ 5 | ✘ 6 |
+| g16 `pow_central` | medium | ✔ 2 | ✘ 6 |
+| g17 `lazard_normal` | medium | ✘ 4 | ✘ 6 |
+| g18 `mul_pow_formula` | medium | ✘ 4 | ✘ 6 |
+| g19 `tc_pow_three_right` | medium | ✘ 4 | ✘ 6 |
+| g20 `tc_pow_nine` | medium | ✘ 4 | ✘ 6 |
+| g21 `tc_pow_right_L2` | medium | ✘ 4 | ✘ 6 |
+| g22 `mul_mem_Ik_add` | medium | ✔ 1 | ✔ 3 |
+| g23 `commutatorElement_mem_of_gen` | medium | ✘ 4 | ✘ 6 |
+| g24 `three_dvd_choose3` | medium | ✘ 4 | ✘ 6 |
+| g25 `commutator_lcs_le` | hard | ✘ 4 | ✘ 6 |
+| g26 `pc_jacobi` | hard | ✘ 4 | ✘ 6 |
+| g27 `comm_mem_zpowers_of_class_two` | hard | ✘ 3 | ✘ 6 |
+| g28 `tc_pow_formula` | hard | ✘ 3 | ✘ 6 |
+| g29 `isCyclic_of_unique_subgroup_prime` | hard | ✘ 3 | ✘ 6 |
+| g30 `eq_bot_of_eq_commutator_sup_pow` | hard | ✘ 2 | ✘ 5 |
+| g31 `pow_p_gamma4` | hard | ✘ 3 | ✘ 5 |
+| g32 `lemma7` | hard | ✘ 3 | ✘ 6 |
+| g33 `tc_pow_right_K3` | hard | ✘ 4 | ✘ 6 |
+| g34 `v_exact` | research | ✘ 3 | ✘ 6 |
+| g35 `w_exact` | research | ✘ 3 | ✘ 6 |
+
+✔ k: accepted at the k-th answer; ✘ n: n answers, none accepted.
+
 
 ## How a goal is scored
 
@@ -164,5 +235,18 @@ here.) The run resumes: goals already solved or exhausted in
   was created in October 2026.
 - No retrieval, no tools, no Lean server for the model: it sees only the goal file and the compiler
   errors (for Open Math OS chats, see the caveat above). Agent setups (lean-lsp-mcp, repository access) are a different, stronger regime.
+
+- Open Math OS: our first launch opened 36 chats at once (three models × 12). The VM then reported its
+  limit of 32 concurrent "explorations" as full, apparently background runs started by the chat agents
+  despite the "no tools" instruction, and its runtime did not support stopping them through the API
+  (`chat_stop` failed). The Kimi/GLM/Mistral Large rows wait for that
+  VM to be free (restart by the team owner) and are then one command each, e.g.
+  `python3 harness/run.py --provider omos --model moonshotai/kimi-k3.1-pro --label kimi-k3.1-pro
+  --reasoning-effort max --parallel 8 --checker tm --out results/kimi-k3.1-pro.jsonl`.
+- For `g33`–`g35` (K3, `v_exact`, `w_exact`) the November 2026 test had Leanstral 1.5.1 at 0/3 with 8
+  answers each, under a different context (file excerpts and a paper proof, 132 KB), and Kimi K3.1 Pro at
+  3/3 as an agent with repository access and builds; those numbers are not on this benchmark's terms.
+- In `results/magistral-*.jsonl` the `attempt` field of runs before the fix counts API failures too;
+  `tools/summarize.py` ignores records with reason `api_error` and numbers answers itself.
 
 License: MIT, as group-dimension (the goal and reference files are excerpts of it).

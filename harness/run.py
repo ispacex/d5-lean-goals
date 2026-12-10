@@ -128,7 +128,8 @@ class OpenAIProvider:
         if isinstance(content, list):  # Mistral reasoning models: [{type: thinking}, {type: text}]
             content = ''.join(c.get('text', '') for c in content if c.get('type') == 'text')
         content = content or ''
-        msgs.append({'role': 'assistant', 'content': content})
+        # an empty answer (all budget spent on reasoning) must still be a non-empty assistant message
+        msgs.append({'role': 'assistant', 'content': content or '(no answer)'})
         u = d.get('usage') or {}
         return content, dict(prompt_tokens=u.get('prompt_tokens'), completion_tokens=u.get('completion_tokens'),
                              reasoning_tokens=(u.get('completion_tokens_details') or {}).get('reasoning_tokens'),

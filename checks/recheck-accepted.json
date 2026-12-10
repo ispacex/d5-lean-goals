@@ -1,0 +1,129 @@
+[
+ {
+  "key": "magistral-medium-latest__g06",
+  "goal": "g06",
+  "ok": true,
+  "reason": null,
+  "seconds": 8.3,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Nonterminal.Setup.choose_three_cast"
+ },
+ {
+  "key": "magistral-medium-latest__g07",
+  "goal": "g07",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.5,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.ClassThree.commutator_mul_central"
+ },
+ {
+  "key": "magistral-medium-latest__g08",
+  "goal": "g08",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.2,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Passi.tc_pow_right"
+ },
+ {
+  "key": "magistral-medium-latest__g10",
+  "goal": "g10",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.8,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.CommGroup.finite_of_pow"
+ },
+ {
+  "key": "magistral-medium-latest__g14",
+  "goal": "g14",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.9,
+  "axioms": [
+   "propext"
+  ],
+  "full_name": "_private.<file>.0.GroupDimension.conj_pow_eq_of_commute"
+ },
+ {
+  "key": "magistral-medium-latest__g16",
+  "goal": "g16",
+  "ok": true,
+  "reason": null,
+  "seconds": 8.7,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.pow_central"
+ },
+ {
+  "key": "magistral-medium-latest__g22",
+  "goal": "g22",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.5,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Kernel.Magnus.mul_mem_Ik_add"
+ },
+ {
+  "key": "magistral-small-latest__g04",
+  "goal": "g04",
+  "ok": true,
+  "reason": null,
+  "seconds": 7.5,
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Kernel.Carrier.two_pow_dvd_choose"
+ },
+ {
+  "key": "magistral-small-latest__g08",
+  "goal": "g08",
+  "ok": true,
+  "reason": null,
+  "seconds": 5.6,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Passi.tc_pow_right"
+ },
+ {
+  "key": "magistral-small-latest__g22",
+  "goal": "g22",
+  "ok": true,
+  "reason": null,
+  "seconds": 5.6,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "full_name": "GroupDimension.Kernel.Magnus.mul_mem_Ik_add"
+ }
+]
