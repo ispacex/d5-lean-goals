@@ -1,0 +1,415 @@
+[
+ {
+  "goal": "g01",
+  "ok": true,
+  "seconds": 6.1,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g02",
+  "ok": true,
+  "seconds": 7.2,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g03",
+  "ok": true,
+  "seconds": 7.1,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g04",
+  "ok": true,
+  "seconds": 6.6,
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g05",
+  "ok": true,
+  "seconds": 13.9,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g06",
+  "ok": true,
+  "seconds": 8.9,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g07",
+  "ok": true,
+  "seconds": 8.7,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g08",
+  "ok": true,
+  "seconds": 8.1,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g09",
+  "ok": true,
+  "seconds": 6.1,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g10",
+  "ok": true,
+  "seconds": 6.4,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g11",
+  "ok": true,
+  "seconds": 5.2,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g12",
+  "ok": true,
+  "seconds": 6.9,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g13",
+  "ok": true,
+  "seconds": 7.3,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g14",
+  "ok": true,
+  "seconds": 7.2,
+  "axioms": [
+   "propext"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g15",
+  "ok": true,
+  "seconds": 7.1,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g16",
+  "ok": true,
+  "seconds": 8.1,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g17",
+  "ok": true,
+  "seconds": 6.1,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g18",
+  "ok": true,
+  "seconds": 7.0,
+  "axioms": [
+   "propext"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g19",
+  "ok": true,
+  "seconds": 7.6,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g20",
+  "ok": true,
+  "seconds": 6.2,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g21",
+  "ok": true,
+  "seconds": 5.6,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g22",
+  "ok": true,
+  "seconds": 6.3,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g23",
+  "ok": true,
+  "seconds": 5.5,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g24",
+  "ok": true,
+  "seconds": 6.2,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g25",
+  "ok": true,
+  "seconds": 5.7,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g26",
+  "ok": true,
+  "seconds": 6.8,
+  "axioms": [
+   "propext"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g27",
+  "ok": true,
+  "seconds": 6.6,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g28",
+  "ok": true,
+  "seconds": 6.2,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g29",
+  "ok": true,
+  "seconds": 6.1,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g30",
+  "ok": true,
+  "seconds": 6.0,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g31",
+  "ok": true,
+  "seconds": 9.6,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g32",
+  "ok": true,
+  "seconds": 13.0,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g33",
+  "ok": true,
+  "seconds": 7.8,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g34",
+  "ok": true,
+  "seconds": 8.0,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ },
+ {
+  "goal": "g35",
+  "ok": true,
+  "seconds": 12.7,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": false,
+  "n_errors": 0
+ }
+]

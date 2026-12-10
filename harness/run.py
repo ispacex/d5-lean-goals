@@ -242,7 +242,8 @@ def check_tm(a, cands, tag):
         man[key] = g['id']
     json.dump(man, open(os.path.join(d, 'manifest.json'), 'w'))
     tm = os.path.expanduser(a.tm)
-    cmd = [tm, 'submit', '--name', 'd5lg-' + tag.replace('/', '-')[:40], '--cores', str(a.check_jobs),
+    name = 'd5lg_' + re.sub(r'[^A-Za-z0-9]+', '_', tag.split('-', 2)[-1])[-24:]
+    cmd = [tm, 'submit', '--name', name, '--cores', str(a.check_jobs),
            '--mem', a.tm_mem, '--cache', 'mikh', '--runner', 'kimmy', '--untracked', '--wait']
     if a.issue:
         cmd += ['--issue', a.issue]
@@ -398,7 +399,15 @@ def main():
             cands[f'{gid}-a{k}'] = (g, text)
         if cands:
             t0 = time.time()
-            res = check_local(a, cands) if a.checker == 'local' else check_tm(a, cands, f'{runid}/r{k}')
+            for attempt in range(3):
+                try:
+                    res = check_local(a, cands) if a.checker == 'local' else check_tm(a, cands, f'{runid}/r{k}')
+                    break
+                except Exception as e:  # noqa: BLE001
+                    print(f'  check failed ({e}); retrying', flush=True)
+                    time.sleep(60)
+            else:
+                raise RuntimeError('checking failed three times')
             print(f'  checked {len(cands)} in {time.time() - t0:.0f} s', flush=True)
             for key, r in res.items():
                 gid = key.rsplit('-a', 1)[0]
