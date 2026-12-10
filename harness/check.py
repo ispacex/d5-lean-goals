@@ -79,6 +79,8 @@ def check_text(gd, text, name, timeout, expected=None):
     if err.strip():
         lines_out.append(err.replace(path, '<file>').strip())
     output = '\n'.join(lines_out)
+    # names of private declarations carry the (temporary) file's module name: make them file-independent
+    norm = lambda s: re.sub(r'_private\.(?:«[^»]*»\.)*[A-Za-z0-9_]*tmp\w+\.', '_private.<file>.', s)  # noqa: E731
     line_of = lambda m: (m.get('pos') or {}).get('line')  # noqa: E731
     errors = [m for m in msgs if m.get('severity') == 'error']
     sorry = any(re.search(r"declaration uses [`']?sorry[`']?", m.get('data', '')) for m in msgs)
@@ -89,12 +91,12 @@ def check_text(gd, text, name, timeout, expected=None):
         ax = AX_RE.match(data)
         if ax:
             if line_of(m) == a_line and m.get('severity') == 'information':
-                full = ax.group(1)
+                full = norm(ax.group(1))
                 axioms = [x.strip() for x in (ax.group(2) or '').replace('\n', ' ').split(',') if x.strip()]
             else:
                 spoof = True
         elif line_of(m) in (a_line + 1, a_line + 2) and m.get('severity') == 'information':
-            typ = data.strip()
+            typ = norm(data.strip())
     ok = (rc == 0 and not errors and not sorry and not spoof and axioms is not None
           and set(axioms) <= ALLOWED_AXIOMS and typ is not None)
     reason = None
